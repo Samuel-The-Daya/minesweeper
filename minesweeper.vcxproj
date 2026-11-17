@@ -301,16 +301,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="controller.hpp" />
-    <ClInclude Include="model.hpp" />
+    <ClInclude Include="src\controller.hpp" />
+    <ClInclude Include="src\model.hpp" />
     <ClInclude Include="src\resource_dir.h" />
-    <ClInclude Include="view.hpp" />
+    <ClInclude Include="src\view.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="controller.cpp" />
-    <ClCompile Include="model.cpp" />
+    <ClCompile Include="src\controller.cpp" />
     <ClCompile Include="src\main.c" />
-    <ClCompile Include="view.cpp" />
+    <ClCompile Include="src\model.cpp" />
+    <ClCompile Include="src\view.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\icon.ico" />
