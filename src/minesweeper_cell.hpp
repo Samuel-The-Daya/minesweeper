@@ -6,20 +6,19 @@ namespace Minesweeper {
 		enum class Cell { Empty, Bomb };
 		enum class CellState { Hidden, Flagged, Confused };
 
-		CellState state() const;
+		MinesweeperCell(Cell type);
+
+		CellState State() const;
 
 		bool reveal() const;
-
-		bool chorded() const;
 
 		void toggleState();
 
 
 	private:
 
-		int checkNeighbours(int index, int max) const;
-
-		bool cascade() const;
+		Cell type;
+		CellState state{ CellState::Hidden };
 
 	};
 

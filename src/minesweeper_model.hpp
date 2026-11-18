@@ -16,15 +16,19 @@ namespace Minesweeper {
 
 		void reset();
 
-		bool isSolved();
-
-		GameState state() const;
+		GameState State() const;
 
 		MinesweeperCell cellAt(int index) const;
+
+		void chord(MinesweeperCell cell) const;
 
 	private:
 
 		std::vector<MinesweeperCell> board;
+
+		int countMines(MinesweeperCell cell) const;
+
+		void cascade(MinesweeperCell cell) const;
 
 		bool setupBoard() const;
 
