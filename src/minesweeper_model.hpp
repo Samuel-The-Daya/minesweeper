@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "minesweeper_cell.hpp"
+#include <optional>
 
 
 namespace Minesweeper {
@@ -18,7 +19,7 @@ namespace Minesweeper {
 
 		GameState State() const;
 
-		MinesweeperCell cellAt(int index) const;
+		std::optional<MinesweeperCell> cellAt(int index) const;
 
 		void chord(MinesweeperCell cell) const;
 
@@ -26,13 +27,13 @@ namespace Minesweeper {
 
 		std::vector<MinesweeperCell> board;
 
-		int countMines(MinesweeperCell cell) const;
+		void initializeNeighbours(int index);
 
-		void cascade(MinesweeperCell cell) const;
+		void cascade(int index);
 
 		bool setupBoard() const;
 
-		static constexpr int isIndexValid(int index);
+		static constexpr bool isIndexValid(int index);
 
 		bool isCellRevealed(int index) const;
 
