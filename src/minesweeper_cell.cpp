@@ -21,14 +21,14 @@ namespace Minesweeper {
 
 	void MinesweeperCell::toggleState() {
 		switch (state) {
-		case CellState::Hidden:
+		case CellState::Empty:
 			state = CellState::Flagged;
 			return;
 		case CellState::Flagged:
 			state = CellState::Confused;
 			return;
 		case CellState::Confused:
-			state = CellState::Hidden;
+			state = CellState::Empty;
 			return;
 		}
 	}

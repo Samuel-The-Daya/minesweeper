@@ -25,6 +25,8 @@ namespace Minesweeper {
 
 		void reveal(int index, int lineMax);
 
+		void flag(int index);
+
 	private:
 
 		bool lost{ false };
@@ -36,6 +38,8 @@ namespace Minesweeper {
 		void cascade(int index, int lineMax);
 
 		bool setupBoard() const;
+
+		int numberOfFlagNeighbours(int index, int lineMax);
 
 		static constexpr bool isIndexValid(int index);
 
