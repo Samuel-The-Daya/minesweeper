@@ -11,8 +11,12 @@ namespace Minesweeper {
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
 
-		if (MinesweeperModel::isBoardRevealed()) {
+		if (isBoardRevealed()) {
 			return MinesweeperModel::GameState::Solved;
+		}
+
+		if (lost) {
+			return MinesweeperModel::GameState::Lost;
 		}
 
 		return MinesweeperModel::GameState::Playing;
@@ -26,46 +30,112 @@ namespace Minesweeper {
 
 		return std::nullopt;
 	}
-	void MinesweeperModel::chord(MinesweeperCell cell) const {
+
+	void MinesweeperModel::reveal(int index, int lineMax) {
+
+		if (cellAt(index)) {
+			return;
+		}
+
+		switch (cellAt(index).value().Type()) {
+		case MinesweeperCell::Cell::Empty:
+			cellAt(index).value().reveal();
+			break;
+		case MinesweeperCell::Cell::Bomb:
+			lost = true;
+			return;
+
+		}
+
+		cascade(index, lineMax);
+
 	}
 
-	void MinesweeperModel::initializeNeighbours(int index) {
+	void MinesweeperModel::chord(int index, int lineMax) {
+
+		if (cellAt(index)) {
+			return;
+		}
+
+		if (cellAt(index).value().Type() == MinesweeperCell::Cell::Revealed) {
+			cascade(index, lineMax);
+		}
+
+	}
+
+	void MinesweeperModel::initializeNeighbours(int index, int lineMax) {
 
 		if (!cellAt(index - 1)) {
-
+			cellAt(index - 1).value().increaseCount();
 		}
 
 		if (!cellAt(index + 1)) {
-
+			cellAt(index + 1).value().increaseCount();
 		}
 
-		if (!cellAt(index - collumns - 1)) {
-
+		if (!cellAt(index - lineMax - 1)) {
+			cellAt(index - lineMax - 1).value().increaseCount();
 		}
 
-		if (!cellAt(index - collumns)) {
-
+		if (!cellAt(index - lineMax)) {
+			cellAt(index - lineMax).value().increaseCount();
 		}
 
-		if (!cellAt(index - collumns + 1)) {
-
+		if (!cellAt(index - lineMax + 1)) {
+			cellAt(index - lineMax + 1).value().increaseCount();
 		}
 
-		if (!cellAt(index + collumns - 1)) {
-
+		if (!cellAt(index + lineMax - 1)) {
+			cellAt(index + lineMax - 1).value().increaseCount();
 		}
 
-		if (!cellAt(index + collumns)) {
-
+		if (!cellAt(index + lineMax)) {
+			cellAt(index + lineMax).value().increaseCount();
 		}
 
-		if (!cellAt(index + collumns + 1)) {
-
+		if (!cellAt(index + lineMax + 1)) {
+			cellAt(index + lineMax + 1).value().increaseCount();
 		}
 
 	}
 
-	void MinesweeperModel::cascade(int index) {
+	void MinesweeperModel::cascade(int index, int lineMax) {
+
+		if (cellAt(index).value().NearbyMineCount() != 0) {
+			return;
+		}
+
+		if (!cellAt(index - 1)) {
+			reveal(index - 1, lineMax);
+		}
+
+		if (!cellAt(index + 1)) {
+			reveal(index + 1, lineMax);
+		}
+
+		if (!cellAt(index - lineMax - 1)) {
+			reveal(index - lineMax - 1, lineMax);
+		}
+
+		if (!cellAt(index - lineMax)) {
+			reveal(index - lineMax, lineMax);
+		}
+
+		if (!cellAt(index - lineMax + 1)) {
+			reveal(index - lineMax + 1, lineMax);
+		}
+
+		if (!cellAt(index + lineMax - 1)) {
+			reveal(index + lineMax - 1, lineMax);
+		}
+
+		if (!cellAt(index + lineMax)) {
+			reveal(index + lineMax, lineMax);
+		}
+
+		if (!cellAt(index + lineMax + 1)) {
+			reveal(index + lineMax + 1, lineMax);
+		}
 	}
 
 	bool MinesweeperModel::setupBoard() const {
@@ -77,11 +147,12 @@ namespace Minesweeper {
 	}
 
 	bool MinesweeperModel::isCellRevealed(int index) const {
+
 		if (!cellAt(index)) {
 			return false;
 		}
 
-		return cellAt(index).value().Revealed();
+		return (cellAt(index).value().Type() != MinesweeperCell::Cell::Revealed) ? true: false;
 	}
 
 	bool MinesweeperModel::isBoardRevealed() const {
@@ -92,7 +163,7 @@ namespace Minesweeper {
 			if (!cellAt(i))
 				continue;
 
-			if (cellAt(i).value().Revealed() && cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
+			if (isCellRevealed(i) && cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
 				cellCounter++;
 			}
 		}

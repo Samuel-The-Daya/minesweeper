@@ -15,13 +15,8 @@ namespace Minesweeper {
 		return minesNearby;
 	}
 
-	bool MinesweeperCell::Revealed() const
-	{
-		return revealed;
-	}
-
-	bool MinesweeperCell::reveal() const {
-		return (type == Cell::Bomb) ? true : false;
+	void MinesweeperCell::reveal() {
+		type == MinesweeperCell::Cell::Revealed;
 	}
 
 	void MinesweeperCell::toggleState() {

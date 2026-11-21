@@ -3,7 +3,7 @@
 namespace Minesweeper {
 	struct MinesweeperCell {
 	public:
-		enum class Cell { Empty, Bomb };
+		enum class Cell { Empty, Bomb, Revealed };
 		enum class CellState { Hidden, Flagged, Confused };
 
 		MinesweeperCell(Cell type);
@@ -14,9 +14,7 @@ namespace Minesweeper {
 
 		int NearbyMineCount() const;
 
-		bool Revealed() const;
-
-		bool reveal() const;
+		void reveal();
 
 		void toggleState();
 
@@ -26,7 +24,6 @@ namespace Minesweeper {
 	private:
 		Cell type;
 		CellState state{ CellState::Hidden };
-		bool revealed{ false };
 		int minesNearby{ 0 };
 
 	};

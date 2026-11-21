@@ -21,15 +21,19 @@ namespace Minesweeper {
 
 		std::optional<MinesweeperCell> cellAt(int index) const;
 
-		void chord(MinesweeperCell cell) const;
+		void chord(int index, int lineMax);
+
+		void reveal(int index, int lineMax);
 
 	private:
 
+		bool lost{ false };
+
 		std::vector<MinesweeperCell> board;
 
-		void initializeNeighbours(int index);
+		void initializeNeighbours(int index, int lineMax);
 
-		void cascade(int index);
+		void cascade(int index, int lineMax);
 
 		bool setupBoard() const;
 
