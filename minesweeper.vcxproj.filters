@@ -33,6 +33,9 @@
     <ClInclude Include="src\view.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\minesweeper_layout.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\controller.cpp">
@@ -51,6 +54,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\view.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\minesweeper_layout.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

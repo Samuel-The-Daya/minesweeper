@@ -8,10 +8,13 @@
 namespace Minesweeper {
 
 	class MinesweeperModel {
+	public:
 
 		static int rows;
 		static int collumns;
 		static int mineCount;
+
+		static constexpr int BoardSize();
 
 		enum class GameState { Playing, Paused, Solved, Lost };
 

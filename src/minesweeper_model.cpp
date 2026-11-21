@@ -5,6 +5,11 @@
 
 namespace Minesweeper {
 
+	constexpr int MinesweeperModel::BoardSize()
+	{
+		return rows * collumns;
+	}
+
 	void MinesweeperModel::reset() {
 		// Lol implement reset here bro
 	}
@@ -220,7 +225,7 @@ namespace Minesweeper {
 	}
 
 	constexpr bool MinesweeperModel::isIndexValid(int index) {
-		return index >= 0 && index < rows * collumns;
+		return index >= 0 && index < BoardSize();
 	}
 
 	bool MinesweeperModel::isCellRevealed(int index) const {
