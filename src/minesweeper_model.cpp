@@ -5,9 +5,9 @@
 
 namespace Minesweeper {
 
-	int MinesweeperModel::rows{ 0 };
-	int MinesweeperModel::collumns{ 0 };
-	int MinesweeperModel::mineCount{ 0 };
+	int MinesweeperModel::rows{ 9 };
+	int MinesweeperModel::collumns{ 9 };
+	int MinesweeperModel::mineCount{ 10 };
 
 	constexpr int MinesweeperModel::BoardSize()
 	{
@@ -166,10 +166,6 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::setupBoard() {
-		
-		rows = 9;
-		collumns = 9;
-		mineCount = 10;
 
 		for (auto i = 0; i < BoardSize(); i++) {
 

@@ -10,11 +10,13 @@ namespace Minesweeper {
 		static constexpr float Left = 20.0f;     // Window x coord of the board's left edge.
 		static constexpr float Top = 80.0f;      // Window y coord of the board's top edge.
 
+		static int referenceLineMax;
+
         static Rectangle board();
 
-        static Rectangle cellRect(int index, int lineMax);
+        static Rectangle cellRect(int index);
 
-        static std::optional<int> cellAt(Vector2 point, int lineMax);
+        static std::optional<int> cellAt(Vector2 point);
 	};
 
 }

@@ -8,27 +8,27 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
 
-		if (!MinesweeperLayout::cellAt(mousePos, MinesweeperModel::rows)) {
+		if (!MinesweeperLayout::cellAt(mousePos)) {
 			return;
 		}
 
-		model.chord(MinesweeperLayout::cellAt(mousePos, MinesweeperModel::rows).value(), MinesweeperModel::rows);
+		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
 	} else if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
 
-		if (!MinesweeperLayout::cellAt(mousePos, MinesweeperModel::rows)) {
+		if (!MinesweeperLayout::cellAt(mousePos)) {
 			return;
 		}
 
-		model.reveal(MinesweeperLayout::cellAt(mousePos, MinesweeperModel::rows).value(), MinesweeperModel::rows);
+		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
 	} else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
 
-		if (!MinesweeperLayout::cellAt(mousePos, MinesweeperModel::rows)) {
+		if (!MinesweeperLayout::cellAt(mousePos)) {
 			return;
 		}
 
-		model.flag(MinesweeperLayout::cellAt(mousePos, MinesweeperModel::rows).value());
+		model.flag(MinesweeperLayout::cellAt(mousePos).value());
 
 	}
 

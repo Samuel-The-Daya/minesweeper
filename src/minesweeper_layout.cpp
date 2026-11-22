@@ -4,19 +4,21 @@
 
 namespace Minesweeper {
 
+    int MinesweeperLayout::referenceLineMax{ MinesweeperModel::rows };
+
     Rectangle MinesweeperLayout::board() {
         return { Left, Top, MinesweeperModel::rows * CellSize, MinesweeperModel::collumns * CellSize };
     }
 
-    Rectangle MinesweeperLayout::cellRect(int index, int lineMax) {
+    Rectangle MinesweeperLayout::cellRect(int index) {
         // Assert that the index is valid:
         assert(index >= 0 && index < MinesweeperModel::BoardSize());
 
         // Make this once display has been made lol
-        return { Left + (CellSize * index), Top, CellSize, CellSize };
+        return { Left + (CellSize * (index % MinesweeperLayout::referenceLineMax)), Top + static_cast<int>(CellSize * floor(index / MinesweeperLayout::referenceLineMax)), CellSize, CellSize};
     }
 
-    std::optional<int> MinesweeperLayout::cellAt(Vector2 point, int lineMax)
+    std::optional<int> MinesweeperLayout::cellAt(Vector2 point)
     {
 
         if (CheckCollisionPointRec(point, board())) {
@@ -24,7 +26,7 @@ namespace Minesweeper {
             // Checks which cell is point colliding with
             for (auto i = 0; i < MinesweeperModel::BoardSize(); i++) {
 
-                if (CheckCollisionPointRec(point, cellRect(i, lineMax))) {
+                if (CheckCollisionPointRec(point, cellRect(i))) {
                     return i;
                 }
             }
