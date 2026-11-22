@@ -161,11 +161,21 @@ namespace Minesweeper {
 		}
 	}
 
-	bool MinesweeperModel::setupBoard() const {
-		return false;
+	void MinesweeperModel::setupBoard() {
+		
+		rows = 9;
+		collumns = 9;
+		mineCount = 10;
+
+		for (auto i = 0; i < BoardSize(); i++) {
+			board.push_back(MinesweeperCell{ 
+				MinesweeperCell::Cell::Hidden
+				});
+		}
+
 	}
 
-	int MinesweeperModel::numberOfFlagNeighbours(int index, int lineMax)
+	int MinesweeperModel::numberOfFlagNeighbours(int index, int lineMax) const
 	{
 		int flagCounter{ 0 };
 

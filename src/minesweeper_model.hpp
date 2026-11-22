@@ -18,6 +18,8 @@ namespace Minesweeper {
 
 		enum class GameState { Playing, Paused, Solved, Lost };
 
+		void setupBoard();
+
 		void reset();
 
 		GameState State() const;
@@ -40,9 +42,7 @@ namespace Minesweeper {
 
 		void cascade(int index, int lineMax);
 
-		bool setupBoard() const;
-
-		int numberOfFlagNeighbours(int index, int lineMax);
+		int numberOfFlagNeighbours(int index, int lineMax) const;
 
 		static constexpr bool isIndexValid(int index);
 

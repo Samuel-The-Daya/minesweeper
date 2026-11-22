@@ -12,9 +12,9 @@ namespace Minesweeper {
 
         static Rectangle board();
 
-        static Rectangle cellRect(int index);
+        static Rectangle cellRect(int index, int lineMax);
 
-        static std::optional<int> cellAt(Vector2 point);
+        static std::optional<int> cellAt(Vector2 point, int lineMax);
 	};
 
 }
