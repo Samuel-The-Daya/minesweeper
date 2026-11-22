@@ -22,7 +22,6 @@ namespace Minesweeper {
 		six = LoadTexture("resources/numbers/six.png");
 		seven = LoadTexture("resources/numbers/seven.png");
 		eight = LoadTexture("resources/numbers/eight.png");
-		nine = LoadTexture("resources/numbers/nine.png");
 		
 	}
 
@@ -48,6 +47,38 @@ namespace Minesweeper {
 			UnloadTexture(confused);
 		}
 
+		if (IsTextureValid(one)) {
+			UnloadTexture(one);
+		}
+
+		if (IsTextureValid(two)) {
+			UnloadTexture(two);
+		}
+
+		if (IsTextureValid(three)) {
+			UnloadTexture(three);
+		}
+
+		if (IsTextureValid(four)) {
+			UnloadTexture(four);
+		}
+
+		if (IsTextureValid(five)) {
+			UnloadTexture(five);
+		}
+
+		if (IsTextureValid(six)) {
+			UnloadTexture(six);
+		}
+
+		if (IsTextureValid(seven)) {
+			UnloadTexture(seven);
+		}
+
+		if (IsTextureValid(eight)) {
+			UnloadTexture(eight);
+		}
+
 	}
 
 	void MinesweeperView::draw(const MinesweeperModel& model) {
@@ -57,16 +88,151 @@ namespace Minesweeper {
 
 		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
 
-		if (MinesweeperLayout::cellAt(mousePos)) {
-
-			DrawRectangleRec(MinesweeperLayout::cellRect(MinesweeperLayout::cellAt(mousePos).value()), YELLOW);
-		}
-
 		for (auto i = 0; i < MinesweeperModel::BoardSize(); i++) {
-			DrawRectangleLinesEx(MinesweeperLayout::cellRect(i),
-				2,
-				DARKBLUE
-			);
+			
+			if (!model.cellAt(i)) {
+				continue;
+			}
+
+			switch (model.cellAt(i).value().Type()) {
+			case MinesweeperCell::Cell::Hidden:
+				DrawTexturePro(hidden,
+					Rectangle{ 0, 0, static_cast<float>(hidden.width), static_cast<float>(hidden.height) },
+					MinesweeperLayout::cellRect(i),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE
+				);
+				break;
+			case MinesweeperCell::Cell::Bomb:
+				if (model.State() == MinesweeperModel::GameState::Lost) {
+					DrawTexturePro(bomb,
+						Rectangle{ 0, 0, static_cast<float>(bomb.width), static_cast<float>(bomb.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+				}
+				else {
+					DrawTexturePro(hidden,
+						Rectangle{ 0, 0, static_cast<float>(hidden.width), static_cast<float>(hidden.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+				}
+				break;
+			case MinesweeperCell::Cell::Revealed:
+				
+				switch (model.cellAt(i).value().NearbyMineCount()) {
+				case 0:
+					DrawTexturePro(revealed,
+						Rectangle{ 0, 0, static_cast<float>(revealed.width), static_cast<float>(revealed.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 1:
+					DrawTexturePro(one,
+						Rectangle{ 0, 0, static_cast<float>(one.width), static_cast<float>(one.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+				case 2:
+					DrawTexturePro(two,
+						Rectangle{ 0, 0, static_cast<float>(two.width), static_cast<float>(two.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 3:
+					DrawTexturePro(three,
+						Rectangle{ 0, 0, static_cast<float>(three.width), static_cast<float>(three.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 4:
+					DrawTexturePro(four,
+						Rectangle{ 0, 0, static_cast<float>(four.width), static_cast<float>(four.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 5:
+					DrawTexturePro(five,
+						Rectangle{ 0, 0, static_cast<float>(five.width), static_cast<float>(five.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 6:
+					DrawTexturePro(six,
+						Rectangle{ 0, 0, static_cast<float>(six.width), static_cast<float>(six.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 7:
+					DrawTexturePro(seven,
+						Rectangle{ 0, 0, static_cast<float>(seven.width), static_cast<float>(seven.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				case 8:
+					DrawTexturePro(eight,
+						Rectangle{ 0, 0, static_cast<float>(eight.width), static_cast<float>(eight.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+					break;
+				}
+
+				break;
+			}
+
+			switch (model.cellAt(i).value().State()) {
+			case MinesweeperCell::CellState::Flagged:
+				DrawTexturePro(flag,
+					Rectangle{ 0, 0, static_cast<float>(flag.width), static_cast<float>(flag.height) },
+					MinesweeperLayout::cellRect(i),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE
+				);
+				break;
+			case MinesweeperCell::CellState::Confused:
+				DrawTexturePro(bomb,
+					Rectangle{ 0, 0, static_cast<float>(confused.width), static_cast<float>(confused.height) },
+					MinesweeperLayout::cellRect(i),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE
+				);
+				break;
+			}
+			
 		}
 
 	}

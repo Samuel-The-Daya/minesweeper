@@ -19,6 +19,12 @@ namespace Minesweeper {
 		return minesNearby;
 	}
 
+	void MinesweeperCell::setBomb() {
+
+		type = MinesweeperCell::Cell::Bomb;
+
+	}
+
 	void MinesweeperCell::reveal() {
 		type = MinesweeperCell::Cell::Revealed;
 	}

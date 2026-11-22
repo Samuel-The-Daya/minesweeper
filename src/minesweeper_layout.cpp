@@ -32,7 +32,7 @@ namespace Minesweeper {
             }
         }
 
-        return std::optional<int>();
+        return std::nullopt;
     }
 
 }

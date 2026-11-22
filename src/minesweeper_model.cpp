@@ -2,6 +2,7 @@
 #include "minesweeper_cell.hpp"
 #include <optional>
 #include <vector>
+#include "raylib.h"
 
 namespace Minesweeper {
 
@@ -57,10 +58,13 @@ namespace Minesweeper {
 		case MinesweeperCell::Cell::Bomb:
 			lost = true;
 			return;
-
+		case MinesweeperCell::Cell::Revealed:
+			return;
 		}
 
-		cascade(index, lineMax);
+		if (State() == GameState::Playing) {
+			cascade(index, lineMax);
+		}
 
 	}
 
@@ -167,11 +171,17 @@ namespace Minesweeper {
 
 	void MinesweeperModel::setupBoard() {
 
+		int minePlaced{ 0 };
+
 		for (auto i = 0; i < BoardSize(); i++) {
 
-			MinesweeperCell newCell{ MinesweeperCell::Cell::Hidden };
+			board.push_back(MinesweeperCell{ MinesweeperCell::Cell::Hidden });
+		}
 
-			board.push_back(newCell);
+		for (auto i = 0; i < mineCount; i++) {
+
+			board[GetRandomValue(0, BoardSize())].setBomb();
+
 		}
 
 	}

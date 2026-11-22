@@ -10,9 +10,12 @@ namespace Minesweeper {
 
 
 		Cell Type() const;
+
 		CellState State() const;
 
 		int NearbyMineCount() const;
+
+		void setBomb();
 
 		void reveal();
 

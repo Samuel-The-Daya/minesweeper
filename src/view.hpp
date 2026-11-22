@@ -24,7 +24,6 @@ namespace Minesweeper {
         Texture2D six;
         Texture2D seven;
         Texture2D eight;
-        Texture2D nine;
 
     public:
 
