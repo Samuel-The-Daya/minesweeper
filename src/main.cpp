@@ -19,21 +19,21 @@ namespace Minesweeper {
 		SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
 		// Create the window and OpenGL context
-		InitWindow(800, 600, "Samuel Daya's Super Cool Minesweeper App");
+		InitWindow(MinesweeperView::windowW(), MinesweeperView::windowH(), "Samuel Daya's Super Cool Minesweeper App");
 		SetTargetFPS(60);
 
 		// Open a scope !!! This controls the lifetime of the View!
 		{
-			//MinesweeperView view;
+			MinesweeperView view;
 
 			// game loop
 			while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
 			{
 				controller.handleInput(model);
 
-				//BeginDrawing();
-				//view.draw(model);
-				//EndDrawing();
+				BeginDrawing();
+				view.draw(model);
+				EndDrawing();
 			}
 		}
 

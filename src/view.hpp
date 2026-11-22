@@ -21,7 +21,7 @@ namespace Minesweeper {
         ~MinesweeperView();
 
         /** @brief Render the current model using already loaded resources. */
-        void draw(const MinesweeperModel& model);
+        void draw(MinesweeperModel& model);
 
         /** @brief Window width in pixels, available before view construction. */
         static int windowW();
