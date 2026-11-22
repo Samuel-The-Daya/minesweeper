@@ -311,7 +311,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\controller.cpp" />
-    <ClCompile Include="src\main.c" />
+    <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\minesweeper_cell.cpp" />
     <ClCompile Include="src\minesweeper_layout.cpp" />
     <ClCompile Include="src\minesweeper_model.cpp" />
