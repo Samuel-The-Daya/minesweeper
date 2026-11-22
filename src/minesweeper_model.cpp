@@ -1,8 +1,11 @@
 #include "minesweeper_model.hpp"
 #include "minesweeper_cell.hpp"
+#include "minesweeper_layout.hpp"
 #include <optional>
 #include <vector>
 #include "raylib.h"
+
+#include <iostream>
 
 namespace Minesweeper {
 
@@ -46,6 +49,7 @@ namespace Minesweeper {
 		if (!cellAt(index)) {
 			return;
 		}
+		
 
 		if (cellAt(index).value().State() == MinesweeperCell::CellState::Flagged) {
 			return;
@@ -60,6 +64,10 @@ namespace Minesweeper {
 			return;
 		case MinesweeperCell::Cell::Revealed:
 			return;
+		}
+
+		if (isCellRevealed(index)) {
+			std::cout << cellAt(index).value().NearbyMineCount();
 		}
 
 		if (State() == GameState::Playing) {
@@ -180,7 +188,14 @@ namespace Minesweeper {
 
 		for (auto i = 0; i < mineCount; i++) {
 
-			board[GetRandomValue(0, BoardSize())].setBomb();
+			int bombIndex{ GetRandomValue(0, BoardSize()) };
+
+			if (cellAt(bombIndex)) {
+				cellAt(bombIndex).value().setBomb();
+				initializeNeighbours(bombIndex, MinesweeperLayout::referenceLineMax);
+				std::cout << bombIndex << "/n";
+			}
+
 
 		}
 
