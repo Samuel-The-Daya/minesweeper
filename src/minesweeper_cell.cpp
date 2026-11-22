@@ -1,22 +1,24 @@
 #include "minesweeper_cell.hpp"
 
 namespace Minesweeper {
-	MinesweeperCell::MinesweeperCell(Cell type) : type{type}
-	{
-
-	}
 
 	MinesweeperCell::Cell MinesweeperCell::Type() const
 	{
-		return type;
+		return MinesweeperCell::type;
 	}
 
 	MinesweeperCell::CellState MinesweeperCell::State() const {
-		return state;
+		return MinesweeperCell::state;
 	}
 
 	int MinesweeperCell::NearbyMineCount() const {
-		return minesNearby;
+		return MinesweeperCell::minesNearby;
+	}
+
+	void MinesweeperCell::detonate() {
+
+		type = MinesweeperCell::Cell::Detonated;
+
 	}
 
 	void MinesweeperCell::setBomb() {
@@ -26,7 +28,10 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperCell::reveal() {
+
 		type = MinesweeperCell::Cell::Revealed;
+		state = MinesweeperCell::CellState::Empty;
+	
 	}
 
 	void MinesweeperCell::toggleState() {

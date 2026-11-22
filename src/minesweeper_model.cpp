@@ -5,8 +5,6 @@
 #include <vector>
 #include "raylib.h"
 
-#include <iostream>
-
 namespace Minesweeper {
 
 	int MinesweeperModel::rows{ 9 };
@@ -57,22 +55,17 @@ namespace Minesweeper {
 
 		switch (cellAt(index).value().Type()) {
 		case MinesweeperCell::Cell::Hidden:
-			cellAt(index).value().reveal();
+			board[index].reveal();
 			break;
 		case MinesweeperCell::Cell::Bomb:
 			lost = true;
+			board[index].detonate();
 			return;
 		case MinesweeperCell::Cell::Revealed:
 			return;
 		}
 
-		if (isCellRevealed(index)) {
-			std::cout << cellAt(index).value().NearbyMineCount();
-		}
-
-		if (State() == GameState::Playing) {
-			cascade(index, lineMax);
-		}
+		cascade(index, lineMax);
 
 	}
 
@@ -82,7 +75,9 @@ namespace Minesweeper {
 			return;
 		}
 
-		cellAt(index).value().toggleState();
+		if (isCellRevealed(index)) {
+			board[index].toggleState();
+		}
 
 	}
 
@@ -104,36 +99,36 @@ namespace Minesweeper {
 
 	void MinesweeperModel::initializeNeighbours(int index, int lineMax) {
 
-		if (cellAt(index - 1)) {
-			cellAt(index - 1).value().increaseCount();
+		if (cellAt(index - 1) && index % lineMax > 0) {
+			board[index - 1].increaseCount();
 		}
 
-		if (cellAt(index + 1)) {
-			cellAt(index + 1).value().increaseCount();
+		if (cellAt(index + 1) && index % lineMax < lineMax - 1) {
+			board[index + 1].increaseCount();
 		}
 
-		if (cellAt(index - lineMax - 1)) {
-			cellAt(index - lineMax - 1).value().increaseCount();
+		if (cellAt(index - lineMax - 1) && index % lineMax > 0) {
+			board[index - lineMax - 1].increaseCount();
 		}
 
 		if (cellAt(index - lineMax)) {
-			cellAt(index - lineMax).value().increaseCount();
+			board[index - lineMax].increaseCount();
 		}
 
-		if (cellAt(index - lineMax + 1)) {
-			cellAt(index - lineMax + 1).value().increaseCount();
+		if (cellAt(index - lineMax + 1) && index % lineMax < lineMax - 1) {
+			board[index - lineMax + 1].increaseCount();
 		}
 
-		if (cellAt(index + lineMax - 1)) {
-			cellAt(index + lineMax - 1).value().increaseCount();
+		if (cellAt(index + lineMax - 1) && index % lineMax > 0) {
+			board[index + lineMax - 1].increaseCount();
 		}
 
 		if (cellAt(index + lineMax)) {
-			cellAt(index + lineMax).value().increaseCount();
+			board[index + lineMax].increaseCount();
 		}
 
-		if (cellAt(index + lineMax + 1)) {
-			cellAt(index + lineMax + 1).value().increaseCount();
+		if (cellAt(index + lineMax + 1) && index % lineMax < lineMax - 1) {
+			board[index + lineMax + 1].increaseCount();
 		}
 
 	}
@@ -144,15 +139,15 @@ namespace Minesweeper {
 			return;
 		}
 
-		if (cellAt(index - 1)) {
+		if (cellAt(index - 1) && index % lineMax > 0) {
 			reveal(index - 1, lineMax);
 		}
 
-		if (cellAt(index + 1)) {
+		if (cellAt(index + 1) && index % lineMax < lineMax - 1) {
 			reveal(index + 1, lineMax);
 		}
 
-		if (cellAt(index - lineMax - 1)) {
+		if (cellAt(index - lineMax - 1) && index % lineMax > 0) {
 			reveal(index - lineMax - 1, lineMax);
 		}
 
@@ -160,11 +155,11 @@ namespace Minesweeper {
 			reveal(index - lineMax, lineMax);
 		}
 
-		if (cellAt(index - lineMax + 1)) {
+		if (cellAt(index - lineMax + 1) && index % lineMax < lineMax - 1) {
 			reveal(index - lineMax + 1, lineMax);
 		}
 
-		if (cellAt(index + lineMax - 1)) {
+		if (cellAt(index + lineMax - 1) && index % lineMax > 0) {
 			reveal(index + lineMax - 1, lineMax);
 		}
 
@@ -172,7 +167,7 @@ namespace Minesweeper {
 			reveal(index + lineMax, lineMax);
 		}
 
-		if (cellAt(index + lineMax + 1)) {
+		if (cellAt(index + lineMax + 1) && index % lineMax < lineMax - 1) {
 			reveal(index + lineMax + 1, lineMax);
 		}
 	}
@@ -183,7 +178,7 @@ namespace Minesweeper {
 
 		for (auto i = 0; i < BoardSize(); i++) {
 
-			board.push_back(MinesweeperCell{ MinesweeperCell::Cell::Hidden });
+			board.push_back(MinesweeperCell{});
 		}
 
 		for (auto i = 0; i < mineCount; i++) {
@@ -191,9 +186,8 @@ namespace Minesweeper {
 			int bombIndex{ GetRandomValue(0, BoardSize()) };
 
 			if (cellAt(bombIndex)) {
-				cellAt(bombIndex).value().setBomb();
+				board[bombIndex].setBomb();
 				initializeNeighbours(bombIndex, MinesweeperLayout::referenceLineMax);
-				std::cout << bombIndex << "/n";
 			}
 
 
@@ -209,19 +203,19 @@ namespace Minesweeper {
 			return -1;
 		}
 
-		if (cellAt(index - 1)) {
+		if (cellAt(index - 1) && index % lineMax > 0) {
 			if (cellAt(index - 1).value().State() == MinesweeperCell::CellState::Flagged) {
 				flagCounter++;
 			}
 		}
 
-		if (cellAt(index + 1)) {
+		if (cellAt(index + 1) && index % lineMax < lineMax - 1) {
 			if (cellAt(index + 1).value().State() == MinesweeperCell::CellState::Flagged) {
 				flagCounter++;
 			}
 		}
 
-		if (cellAt(index - lineMax - 1)) {
+		if (cellAt(index - lineMax - 1) && index % lineMax > 0) {
 			if (cellAt(index - lineMax - 1).value().State() == MinesweeperCell::CellState::Flagged) {
 				flagCounter++;
 			}
@@ -233,13 +227,13 @@ namespace Minesweeper {
 			}
 		}
 
-		if (cellAt(index - lineMax + 1)) {
+		if (cellAt(index - lineMax + 1) && index % lineMax < lineMax - 1) {
 			if (cellAt(index - lineMax + 1).value().State() == MinesweeperCell::CellState::Flagged) {
 				flagCounter++;
 			}
 		}
 
-		if (cellAt(index + lineMax - 1)) {
+		if (cellAt(index + lineMax - 1) && index % lineMax > 0) {
 			if (cellAt(index + lineMax - 1).value().State() == MinesweeperCell::CellState::Flagged) {
 				flagCounter++;
 			}
@@ -251,7 +245,7 @@ namespace Minesweeper {
 			}
 		}
 
-		if (cellAt(index + lineMax + 1)) {
+		if (cellAt(index + lineMax + 1) && index % lineMax < lineMax - 1) {
 			if (cellAt(index + lineMax + 1).value().State() == MinesweeperCell::CellState::Flagged) {
 				flagCounter++;
 			}

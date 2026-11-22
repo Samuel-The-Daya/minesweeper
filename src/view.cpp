@@ -9,7 +9,8 @@ namespace Minesweeper {
 
 		bomb = LoadTexture("resources/bomb.png");
 		hidden = LoadTexture("resources/hidden.png");
-		revealed = LoadTexture("resources/reveal.png");
+		revealed = LoadTexture("resources/revealed.png");
+		detonated = LoadTexture("resources/detonated.png");
 
 		flag = LoadTexture("resources/flag.png");
 		confused = LoadTexture("resources/confused.png");
@@ -37,6 +38,10 @@ namespace Minesweeper {
 
 		if (IsTextureValid(revealed)) {
 			UnloadTexture(revealed);
+		}
+
+		if (IsTextureValid(detonated)) {
+			UnloadTexture(detonated);
 		}
 
 		if (IsTextureValid(flag)) {
@@ -84,15 +89,17 @@ namespace Minesweeper {
 	void MinesweeperView::draw(const MinesweeperModel& model) {
 
 		ClearBackground(WHITE);
-		// Board
-
+		
+		// Mouse
 		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
 
+		// Board
 		for (auto i = 0; i < MinesweeperModel::BoardSize(); i++) {
 			
 			if (!model.cellAt(i)) {
 				continue;
 			}
+
 
 			switch (model.cellAt(i).value().Type()) {
 			case MinesweeperCell::Cell::Hidden:
@@ -101,11 +108,18 @@ namespace Minesweeper {
 					MinesweeperLayout::cellRect(i),
 					Vector2{ 0 , 0 },
 					0,
-					WHITE
+					LIGHTGRAY
 				);
 				break;
 			case MinesweeperCell::Cell::Bomb:
 				if (model.State() == MinesweeperModel::GameState::Lost) {
+					DrawTexturePro(revealed,
+						Rectangle{ 0, 0, static_cast<float>(revealed.width), static_cast<float>(revealed.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE);
+
 					DrawTexturePro(bomb,
 						Rectangle{ 0, 0, static_cast<float>(bomb.width), static_cast<float>(bomb.height) },
 						MinesweeperLayout::cellRect(i),
@@ -120,22 +134,36 @@ namespace Minesweeper {
 						MinesweeperLayout::cellRect(i),
 						Vector2{ 0 , 0 },
 						0,
-						WHITE
+						LIGHTGRAY
 					);
 				}
 				break;
+			case MinesweeperCell::Cell::Detonated:
+				DrawTexturePro(revealed,
+					Rectangle{ 0, 0, static_cast<float>(revealed.width), static_cast<float>(revealed.height) },
+					MinesweeperLayout::cellRect(i),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE);
+
+				DrawTexturePro(detonated,
+					Rectangle{ 0, 0, static_cast<float>(detonated.width), static_cast<float>(detonated.height) },
+					MinesweeperLayout::cellRect(i),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE
+				);
+				break;
 			case MinesweeperCell::Cell::Revealed:
-				
+
+				DrawTexturePro(revealed,
+					Rectangle{ 0, 0, static_cast<float>(revealed.width), static_cast<float>(revealed.height) },
+					MinesweeperLayout::cellRect(i),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE);
+
 				switch (model.cellAt(i).value().NearbyMineCount()) {
-				case 0:
-					DrawTexturePro(revealed,
-						Rectangle{ 0, 0, static_cast<float>(revealed.width), static_cast<float>(revealed.height) },
-						MinesweeperLayout::cellRect(i),
-						Vector2{ 0 , 0 },
-						0,
-						WHITE
-					);
-					break;
 				case 1:
 					DrawTexturePro(one,
 						Rectangle{ 0, 0, static_cast<float>(one.width), static_cast<float>(one.height) },
@@ -144,6 +172,7 @@ namespace Minesweeper {
 						0,
 						WHITE
 					);
+					break;
 				case 2:
 					DrawTexturePro(two,
 						Rectangle{ 0, 0, static_cast<float>(two.width), static_cast<float>(two.height) },
@@ -223,7 +252,7 @@ namespace Minesweeper {
 				);
 				break;
 			case MinesweeperCell::CellState::Confused:
-				DrawTexturePro(bomb,
+				DrawTexturePro(confused,
 					Rectangle{ 0, 0, static_cast<float>(confused.width), static_cast<float>(confused.height) },
 					MinesweeperLayout::cellRect(i),
 					Vector2{ 0 , 0 },

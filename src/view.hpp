@@ -12,6 +12,7 @@ namespace Minesweeper {
         Texture2D bomb;
         Texture2D hidden;
         Texture2D revealed;
+        Texture2D detonated;
 
         Texture2D flag;
         Texture2D confused;

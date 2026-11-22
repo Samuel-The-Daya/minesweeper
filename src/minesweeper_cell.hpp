@@ -1,19 +1,18 @@
 #pragma once
 
 namespace Minesweeper {
-	struct MinesweeperCell {
+	class MinesweeperCell {
 	public:
-		enum class Cell { Hidden, Bomb, Revealed };
+		enum class Cell { Hidden, Bomb, Revealed, Detonated };
 		enum class CellState { Empty, Flagged, Confused };
-
-		MinesweeperCell(Cell type);
-
 
 		Cell Type() const;
 
 		CellState State() const;
 
 		int NearbyMineCount() const;
+
+		void detonate();
 
 		void setBomb();
 
@@ -25,7 +24,7 @@ namespace Minesweeper {
 
 
 	private:
-		Cell type;
+		Cell type { Cell::Hidden };
 		CellState state{ CellState::Empty };
 		int minesNearby{ 0 };
 
