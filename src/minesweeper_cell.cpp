@@ -1,6 +1,10 @@
 #include "minesweeper_cell.hpp"
 
 namespace Minesweeper {
+	MinesweeperCell::MinesweeperCell(Cell type) : type{type}
+	{
+
+	}
 
 	MinesweeperCell::Cell MinesweeperCell::Type() const
 	{
@@ -16,7 +20,7 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperCell::reveal() {
-		type == MinesweeperCell::Cell::Revealed;
+		type = MinesweeperCell::Cell::Revealed;
 	}
 
 	void MinesweeperCell::toggleState() {

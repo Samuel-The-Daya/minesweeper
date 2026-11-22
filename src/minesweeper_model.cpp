@@ -5,6 +5,10 @@
 
 namespace Minesweeper {
 
+	int MinesweeperModel::rows{ 0 };
+	int MinesweeperModel::collumns{ 0 };
+	int MinesweeperModel::mineCount{ 0 };
+
 	constexpr int MinesweeperModel::BoardSize()
 	{
 		return rows * collumns;
@@ -168,9 +172,10 @@ namespace Minesweeper {
 		mineCount = 10;
 
 		for (auto i = 0; i < BoardSize(); i++) {
-			board.push_back(MinesweeperCell{ 
-				MinesweeperCell::Cell::Hidden
-				});
+
+			MinesweeperCell newCell{ MinesweeperCell::Cell::Hidden };
+
+			board.push_back(newCell);
 		}
 
 	}
