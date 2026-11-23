@@ -307,6 +307,7 @@
     <ClInclude Include="src\minesweeper_model.hpp" />
     <ClInclude Include="src\model.hpp" />
     <ClInclude Include="src\resource_dir.h" />
+    <ClInclude Include="src\sound.hpp" />
     <ClInclude Include="src\view.hpp" />
   </ItemGroup>
   <ItemGroup>
@@ -316,6 +317,7 @@
     <ClCompile Include="src\minesweeper_layout.cpp" />
     <ClCompile Include="src\minesweeper_model.cpp" />
     <ClCompile Include="src\model.cpp" />
+    <ClCompile Include="src\sound.cpp" />
     <ClCompile Include="src\view.cpp" />
   </ItemGroup>
   <ItemGroup>
