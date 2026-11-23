@@ -7,27 +7,67 @@
 
 namespace Minesweeper {
 
-	int MinesweeperModel::rows{ 9 };
-	int MinesweeperModel::collumns{ 9 };
-	int MinesweeperModel::mineCount{ 10 };
+	int MinesweeperModel::rows() {
+		switch (Difficulty()) {
+		case GameDifficulty::Beginner:
+			return 9;
+		case GameDifficulty::Intermediate:
+			return 16;
+		case GameDifficulty::Expert:
+			return 30;
+		case GameDifficulty::Samuel:
+			return 2;
+		}
+	}
+	int MinesweeperModel::collumns() {
+		switch (Difficulty()) {
+		case GameDifficulty::Beginner:
+			return 9;
+		case GameDifficulty::Intermediate:
+			return 16;
+		case GameDifficulty::Expert:
+			return 16;
+		case GameDifficulty::Samuel:
+			return 2;
+		}
+	}
+	int MinesweeperModel::mineCount() {
+		switch (Difficulty()) {
+		case GameDifficulty::Beginner:
+			return 10;
+		case GameDifficulty::Intermediate:
+			return 40;
+		case GameDifficulty::Expert:
+			return 99;
+		case GameDifficulty::Samuel:
+			return 1;
+		}
+	}
 
-	constexpr int MinesweeperModel::BoardSize()
+	int MinesweeperModel::BoardSize()
 	{
-		return rows * collumns;
+		return rows() * collumns();
 	}
 
 	void MinesweeperModel::reset() {
-		// Lol implement reset here bro
+
+		board.clear();
+		lost = false;
+		setupBoard();
+	}
+
+	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
+		return { GameDifficulty::Beginner };
 	}
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
 
-		if (isBoardRevealed()) {
-			return MinesweeperModel::GameState::Solved;
-		}
-
 		if (lost) {
 			return MinesweeperModel::GameState::Lost;
+		}
+
+		if (isBoardRevealed()) {
+			return MinesweeperModel::GameState::Solved;
 		}
 
 		return MinesweeperModel::GameState::Playing;
@@ -65,7 +105,13 @@ namespace Minesweeper {
 			return;
 		}
 
-		cascade(index, lineMax);
+		if (cellAt(index).value().NearbyMineCount() == 0) {
+			cascade(index, lineMax);
+		}
+
+		if (isBoardRevealed()) {
+			flagAllMines();
+		}
 
 	}
 
@@ -135,10 +181,6 @@ namespace Minesweeper {
 
 	void MinesweeperModel::cascade(int index, int lineMax) {
 
-		if (cellAt(index).value().NearbyMineCount() != 0) {
-			return;
-		}
-
 		if (cellAt(index - 1) && index % lineMax > 0) {
 			reveal(index - 1, lineMax);
 		}
@@ -181,7 +223,7 @@ namespace Minesweeper {
 			board.push_back(MinesweeperCell{});
 		}
 
-		for (auto i = 0; i < mineCount; i++) {
+		for (auto i = 0; i < mineCount(); i++) {
 
 			int bombIndex{ GetRandomValue(0, BoardSize()) };
 
@@ -254,6 +296,18 @@ namespace Minesweeper {
 		return flagCounter;
 	}
 
+	void MinesweeperModel::flagAllMines() {
+		for (auto i = 0; i < board.size(); i++) {
+
+			if (!cellAt(i))
+				continue;
+
+			if (cellAt(i).value().Type() == MinesweeperCell::Cell::Bomb) {
+				board[i].flag();
+			}
+		}
+	}
+
 	constexpr bool MinesweeperModel::isIndexValid(int index) {
 		return index >= 0 && index < BoardSize();
 	}
@@ -267,10 +321,17 @@ namespace Minesweeper {
 		return (cellAt(index).value().Type() != MinesweeperCell::Cell::Revealed) ? true: false;
 	}
 
+
+	// KYLE HOW DOES THIS WORK IDK HOW I AM A GENIUS?????
+	// DO NOT TOUCH THIS CODE AT ALL THIS IS THE BEST CODE ALIVE
+	// THIS THING IS ALIVE I DO NOT UNDERSTAND IT THIS DOES ITS OWN THING
+	// THE NUMBERS DONT MAKE SENSE BRO
+	// WHAT THE KECK DOES THIS DO BRO
+	// IM LOSING MY MIND WHAT IS THIS THING????
 	bool MinesweeperModel::isBoardRevealed() const {
 		int cellCounter{ 0 };
 
-		for (auto i = 0; i < rows * board.size(); i++) {
+		for (auto i = 0; i < board.size(); i++) {
 
 			if (!cellAt(i))
 				continue;
@@ -280,6 +341,6 @@ namespace Minesweeper {
 			}
 		}
 
-		return (cellCounter == board.size() - mineCount) ? true : false;
+		return (cellCounter == 0) ? true : false;
 	}
 }

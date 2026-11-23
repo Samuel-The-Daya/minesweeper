@@ -4,10 +4,10 @@
 
 namespace Minesweeper {
 
-    int MinesweeperLayout::referenceLineMax{ MinesweeperModel::rows };
+    int MinesweeperLayout::referenceLineMax{ MinesweeperModel::rows()};
 
     Rectangle MinesweeperLayout::board() {
-        return { Left, Top, MinesweeperModel::rows * CellSize, MinesweeperModel::collumns * CellSize };
+        return { Left, Top, MinesweeperModel::rows() * CellSize, MinesweeperModel::collumns() * CellSize };
     }
 
     Rectangle MinesweeperLayout::cellRect(int index) {

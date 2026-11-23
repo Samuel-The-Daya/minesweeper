@@ -88,7 +88,17 @@ namespace Minesweeper {
 
 	void MinesweeperView::draw(const MinesweeperModel& model) {
 
-		ClearBackground(WHITE);
+		switch (model.State()) {
+		case MinesweeperModel::GameState::Lost:
+			ClearBackground(RED);
+			break;
+		case MinesweeperModel::GameState::Playing:
+			ClearBackground(GRAY);
+			break;
+		case MinesweeperModel::GameState::Solved:
+			ClearBackground(GREEN);
+			break;
+		}
 		
 		// Mouse
 		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
@@ -112,7 +122,7 @@ namespace Minesweeper {
 				);
 				break;
 			case MinesweeperCell::Cell::Bomb:
-				if (model.State() == MinesweeperModel::GameState::Lost) {
+				if (model.State() != MinesweeperModel::GameState::Playing) {
 					DrawTexturePro(revealed,
 						Rectangle{ 0, 0, static_cast<float>(revealed.width), static_cast<float>(revealed.height) },
 						MinesweeperLayout::cellRect(i),
@@ -243,13 +253,24 @@ namespace Minesweeper {
 
 			switch (model.cellAt(i).value().State()) {
 			case MinesweeperCell::CellState::Flagged:
-				DrawTexturePro(flag,
-					Rectangle{ 0, 0, static_cast<float>(flag.width), static_cast<float>(flag.height) },
-					MinesweeperLayout::cellRect(i),
-					Vector2{ 0 , 0 },
-					0,
-					WHITE
-				);
+				if (model.State() == MinesweeperModel::GameState::Lost && model.cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
+					DrawTexturePro(flag,
+						Rectangle{ 0, 0, static_cast<float>(flag.width), static_cast<float>(flag.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						RED
+					);
+				}
+				else {
+					DrawTexturePro(flag,
+						Rectangle{ 0, 0, static_cast<float>(flag.width), static_cast<float>(flag.height) },
+						MinesweeperLayout::cellRect(i),
+						Vector2{ 0 , 0 },
+						0,
+						WHITE
+					);
+				}
 				break;
 			case MinesweeperCell::CellState::Confused:
 				DrawTexturePro(confused,

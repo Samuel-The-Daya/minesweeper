@@ -10,17 +10,20 @@ namespace Minesweeper {
 	class MinesweeperModel {
 	public:
 
-		static int rows;
-		static int collumns;
-		static int mineCount;
+		static int rows();
+		static int collumns();
+		static int mineCount();
 
-		static constexpr int BoardSize();
+		static int BoardSize();
 
 		enum class GameState { Playing, Paused, Solved, Lost };
+		enum class GameDifficulty { Beginner, Intermediate, Expert, Samuel};
 
 		void setupBoard();
 
 		void reset();
+
+		static GameDifficulty Difficulty();
 
 		GameState State() const;
 
@@ -43,6 +46,8 @@ namespace Minesweeper {
 		void cascade(int index, int lineMax);
 
 		int numberOfFlagNeighbours(int index, int lineMax) const;
+
+		void flagAllMines();
 
 		static constexpr bool isIndexValid(int index);
 

@@ -3,6 +3,7 @@
 namespace Minesweeper {
 	class MinesweeperCell {
 	public:
+
 		enum class Cell { Hidden, Bomb, Revealed, Detonated };
 		enum class CellState { Empty, Flagged, Confused };
 
@@ -19,6 +20,8 @@ namespace Minesweeper {
 		void reveal();
 
 		void toggleState();
+
+		void flag();
 
 		void increaseCount();
 

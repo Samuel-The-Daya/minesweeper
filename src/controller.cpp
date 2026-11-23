@@ -6,6 +6,15 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 	const Vector2 mousePos{ GetMouseX(), GetMouseY() };
 
+	if (IsKeyDown(KEY_R)) {
+		model.reset();
+		return;
+	}
+
+	if (model.State() != MinesweeperModel::GameState::Playing) {
+		return;
+	}
+
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos)) {
