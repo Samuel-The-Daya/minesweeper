@@ -289,7 +289,7 @@ namespace Minesweeper {
 
 
 	int MinesweeperView::windowW() {
-		return 900;
+		return 1400;
 	}
 
 	int MinesweeperView::windowH() {

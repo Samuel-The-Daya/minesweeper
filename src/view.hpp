@@ -8,7 +8,6 @@ namespace Minesweeper {
 	class MinesweeperView {
     private:
 
-        // Texture References
         Texture2D bomb;
         Texture2D hidden;
         Texture2D revealed;
@@ -28,16 +27,12 @@ namespace Minesweeper {
 
     public:
 
-        // Constructor & Destructor References
         MinesweeperView();
         ~MinesweeperView();
 
-        /** @brief Render the current model using already loaded resources. */
         void draw(const MinesweeperModel& model);
 
-        /** @brief Window width in pixels, available before view construction. */
         static int windowW();
-        /** @brief Window height in pixels, available before view construction. */
         static int windowH();
     };
 
