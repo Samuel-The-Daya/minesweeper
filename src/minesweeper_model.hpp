@@ -10,9 +10,19 @@ namespace Minesweeper {
 	class MinesweeperModel {
 	public:
 
+		MinesweeperModel();
+
 		static int rows();
 		static int collumns();
 		static int mineCount();
+
+		int leftClicks() const;
+		int rightClicks() const;
+
+		void addLeftClick();
+		void addRightClick();
+
+		void firstClick(int index, int lineMax);
 
 		static int BoardSize();
 
@@ -39,7 +49,12 @@ namespace Minesweeper {
 
 		bool lost{ false };
 
+		int leftClickAmount{ 0 };
+		int rightClickAmount{ 0 };
+
 		std::vector<MinesweeperCell> board;
+
+		std::vector<int> possibleMineLocations;
 
 		void initializeNeighbours(int index, int lineMax);
 

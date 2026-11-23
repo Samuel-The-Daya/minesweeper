@@ -5,7 +5,14 @@
 #include <vector>
 #include "raylib.h"
 
+#include <iostream>
+
 namespace Minesweeper {
+
+	MinesweeperModel::MinesweeperModel()
+	{
+		setupBoard();
+	}
 
 	int MinesweeperModel::rows() {
 		switch (Difficulty()) {
@@ -44,6 +51,92 @@ namespace Minesweeper {
 		}
 	}
 
+	int MinesweeperModel::leftClicks() const {
+		return leftClickAmount;
+	}
+
+	int MinesweeperModel::rightClicks() const {
+		return rightClickAmount;
+	}
+
+	void MinesweeperModel::addLeftClick() {
+
+		leftClickAmount++;
+
+	}
+
+	void MinesweeperModel::addRightClick() {
+
+		rightClickAmount++;
+
+	}
+
+	void MinesweeperModel::firstClick(int index, int lineMax) {
+
+		possibleMineLocations.clear();
+
+		for (auto i = 0; i < BoardSize(); i++) {
+
+			if (i == index - 1 && index % lineMax > 0) {
+				continue;
+			}
+
+			if (i == index) {
+				continue;
+			}
+
+			if (i == index + 1 && index % lineMax < lineMax - 1) {
+				continue;
+			}
+
+			if (i == index - lineMax - 1 && index % lineMax > 0) {
+				continue;
+			}
+
+			if (i == index - lineMax) {
+				continue;
+			}
+
+			if (i == index - lineMax + 1 && index % lineMax < lineMax - 1) {
+				continue;
+			}
+
+			if (i == index + lineMax - 1 && index % lineMax > 0) {
+				continue;
+			}
+
+			if (i == index + lineMax) {
+				continue;
+			}
+
+			if (i == index + lineMax + 1 && index % lineMax < lineMax - 1) {
+				continue;
+			}
+
+			possibleMineLocations.push_back(i);
+
+		}
+
+		for (auto i = 0; i < mineCount(); i++) {
+
+			if (possibleMineLocations.size() <= 0) {
+				break;
+			}
+
+			int bombIndex;
+
+			bombIndex = GetRandomValue(0, possibleMineLocations.size() - 1);
+			
+			
+			board[possibleMineLocations[bombIndex]].setBomb();
+			initializeNeighbours(possibleMineLocations[bombIndex], MinesweeperLayout::referenceLineMax);
+
+			possibleMineLocations.erase(possibleMineLocations.begin() + bombIndex);
+
+		}
+
+	}
+
 	int MinesweeperModel::BoardSize()
 	{
 		return rows() * collumns();
@@ -52,12 +145,16 @@ namespace Minesweeper {
 	void MinesweeperModel::reset() {
 
 		board.clear();
+
 		lost = false;
+		leftClickAmount = 0;
+		rightClickAmount = 0;
+
 		setupBoard();
 	}
 
 	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
-		return { GameDifficulty::Beginner };
+		return { GameDifficulty::Expert };
 	}
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
@@ -83,6 +180,7 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::reveal(int index, int lineMax) {
+
 
 		if (!cellAt(index)) {
 			return;
@@ -121,7 +219,7 @@ namespace Minesweeper {
 			return;
 		}
 
-		if (isCellRevealed(index)) {
+		if (!isCellRevealed(index)) {
 			board[index].toggleState();
 		}
 
@@ -133,7 +231,7 @@ namespace Minesweeper {
 			return;
 		}
 
-		if (cellAt(index).value().Type() == MinesweeperCell::Cell::Revealed && 
+		if (isCellRevealed(index) &&
 			cellAt(index).value().State() != MinesweeperCell::CellState::Flagged &&
 			numberOfFlagNeighbours(index, lineMax) == cellAt(index).value().NearbyMineCount()) {
 
@@ -223,18 +321,6 @@ namespace Minesweeper {
 			board.push_back(MinesweeperCell{});
 		}
 
-		for (auto i = 0; i < mineCount(); i++) {
-
-			int bombIndex{ GetRandomValue(0, BoardSize()) };
-
-			if (cellAt(bombIndex)) {
-				board[bombIndex].setBomb();
-				initializeNeighbours(bombIndex, MinesweeperLayout::referenceLineMax);
-			}
-
-
-		}
-
 	}
 
 	int MinesweeperModel::numberOfFlagNeighbours(int index, int lineMax) const
@@ -318,16 +404,9 @@ namespace Minesweeper {
 			return false;
 		}
 
-		return (cellAt(index).value().Type() != MinesweeperCell::Cell::Revealed) ? true: false;
+		return (cellAt(index).value().Type() == MinesweeperCell::Cell::Revealed) ? true: false;
 	}
 
-
-	// KYLE HOW DOES THIS WORK IDK HOW I AM A GENIUS?????
-	// DO NOT TOUCH THIS CODE AT ALL THIS IS THE BEST CODE ALIVE
-	// THIS THING IS ALIVE I DO NOT UNDERSTAND IT THIS DOES ITS OWN THING
-	// THE NUMBERS DONT MAKE SENSE BRO
-	// WHAT THE KECK DOES THIS DO BRO
-	// IM LOSING MY MIND WHAT IS THIS THING????
 	bool MinesweeperModel::isBoardRevealed() const {
 		int cellCounter{ 0 };
 
@@ -336,7 +415,7 @@ namespace Minesweeper {
 			if (!cellAt(i))
 				continue;
 
-			if (isCellRevealed(i) && cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
+			if (!isCellRevealed(i) && cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
 				cellCounter++;
 			}
 		}

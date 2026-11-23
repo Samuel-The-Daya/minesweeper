@@ -29,6 +29,13 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 			return;
 		}
 
+		if (model.leftClicks() == 0) {
+
+			model.firstClick(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
+		}
+
+		model.addLeftClick();
+
 		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
 	} else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
@@ -36,6 +43,8 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		if (!MinesweeperLayout::cellAt(mousePos)) {
 			return;
 		}
+
+		model.addRightClick();
 
 		model.flag(MinesweeperLayout::cellAt(mousePos).value());
 
