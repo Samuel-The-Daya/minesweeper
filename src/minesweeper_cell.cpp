@@ -48,6 +48,11 @@ namespace Minesweeper {
 		}
 	}
 
+	void MinesweeperCell::flag()
+	{
+		state = CellState::Flagged;
+	}
+
 	void MinesweeperCell::increaseCount() {
 		minesNearby++;
 	}
