@@ -13,8 +13,6 @@ namespace Minesweeper {
 		MinesweeperModel model;
 		MinesweeperController controller;
 
-		model.setupBoard();
-
 		// Tell the window to use vsync and work on high DPI displays
 		SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
