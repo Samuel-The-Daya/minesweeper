@@ -6,7 +6,7 @@ namespace Minesweeper {
 
 	struct MinesweeperLayout {
 
-		static constexpr float CellSize = 40.0f;
+		static constexpr float CellSize = 60.0f;
 		static constexpr float Left = 20.0f;
 		static constexpr float Top = 80.0f;
 

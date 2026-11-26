@@ -4,7 +4,13 @@
 
 void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
-	const Vector2 mousePos{ GetMouseX(), GetMouseY() };
+	mousePos = Vector2{ static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
+
+	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+		
+		clickedMousePos = Vector2{static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
+
+	}
 
 	if (IsKeyDown(KEY_R)) {
 		model.reset();
@@ -15,17 +21,25 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		return;
 	}
 
-	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
 
-		if (!MinesweeperLayout::cellAt(mousePos)) {
+		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
+			return;
+		}
+
+		if (MinesweeperLayout::cellAt(mousePos).value() != MinesweeperLayout::cellAt(clickedMousePos).value()) {
 			return;
 		}
 
 		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
-	} else if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+	} else if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 
-		if (!MinesweeperLayout::cellAt(mousePos)) {
+		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
+			return;
+		}
+
+		if (MinesweeperLayout::cellAt(mousePos).value() != MinesweeperLayout::cellAt(clickedMousePos).value()) {
 			return;
 		}
 
@@ -38,9 +52,13 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
-	} else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+	} else if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
 
-		if (!MinesweeperLayout::cellAt(mousePos)) {
+		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
+			return;
+		}
+
+		if (MinesweeperLayout::cellAt(mousePos).value() != MinesweeperLayout::cellAt(clickedMousePos).value()) {
 			return;
 		}
 

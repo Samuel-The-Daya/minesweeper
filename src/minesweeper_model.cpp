@@ -154,7 +154,7 @@ namespace Minesweeper {
 	}
 
 	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
-		return { GameDifficulty::Expert };
+		return { GameDifficulty::Beginner };
 	}
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
@@ -223,6 +223,35 @@ namespace Minesweeper {
 			board[index].toggleState();
 		}
 
+	}
+
+	int MinesweeperModel::cellsFlagged() const {
+		int flaggedCounter{};
+		for (auto i = 0; i < BoardSize(); i++) {
+			
+			if (!cellAt(i)) {
+				continue;
+			}
+
+			if (cellAt(i).value().State() == MinesweeperCell::CellState::Flagged) {
+				flaggedCounter++;
+			}
+		}
+
+		return flaggedCounter;
+	}
+
+	void MinesweeperModel::incrementTime() {
+		
+		if (State() == MinesweeperModel::GameState::Playing && leftClicks() > 0) {
+			timer += GetFrameTime();
+		}
+
+	}
+
+	int MinesweeperModel::GetTime() const {
+
+		return timer;
 	}
 
 	void MinesweeperModel::chord(int index, int lineMax) {

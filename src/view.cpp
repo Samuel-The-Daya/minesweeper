@@ -3,6 +3,8 @@
 #include "minesweeper_layout.hpp"
 #include "raylib.h"
 
+#include <string>
+
 namespace Minesweeper {
 
 	MinesweeperView::MinesweeperView() {
@@ -13,6 +15,7 @@ namespace Minesweeper {
 		detonated = LoadTexture("resources/detonated.png");
 
 		flag = LoadTexture("resources/flag.png");
+		wrongFlag = LoadTexture("resources/wrongflag.png");
 		confused = LoadTexture("resources/confused.png");
 
 		one = LoadTexture("resources/numbers/one.png");
@@ -23,6 +26,14 @@ namespace Minesweeper {
 		six = LoadTexture("resources/numbers/six.png");
 		seven = LoadTexture("resources/numbers/seven.png");
 		eight = LoadTexture("resources/numbers/eight.png");
+
+		happy = LoadTexture("resources/happy.png");
+		solved = LoadTexture("resources/solved.png");
+		worried = LoadTexture("resources/worried.png");
+		sad = LoadTexture("resources/sad.png");
+
+		font = LoadFont("resources/font/comicsams-Regular.otf");
+		font = LoadFontEx("resources/font/comicsams-Regular.otf", 48, NULL, 0);
 		
 	}
 
@@ -46,6 +57,10 @@ namespace Minesweeper {
 
 		if (IsTextureValid(flag)) {
 			UnloadTexture(flag);
+		}
+
+		if (IsTextureValid(wrongFlag)) {
+			UnloadTexture(wrongFlag);
 		}
 
 		if (IsTextureValid(confused)) {
@@ -84,6 +99,26 @@ namespace Minesweeper {
 			UnloadTexture(eight);
 		}
 
+		if (IsTextureValid(happy)) {
+			UnloadTexture(happy);
+		}
+
+		if (IsTextureValid(solved)) {
+			UnloadTexture(solved);
+		}
+
+		if (IsTextureValid(worried)) {
+			UnloadTexture(worried);
+		}
+
+		if (IsTextureValid(sad)) {
+			UnloadTexture(sad);
+		}
+
+		if (IsFontValid(font)) {
+			UnloadFont(font);
+		}
+
 	}
 
 	void MinesweeperView::draw(const MinesweeperModel& model) {
@@ -99,9 +134,6 @@ namespace Minesweeper {
 			ClearBackground(GREEN);
 			break;
 		}
-		
-		// Mouse
-		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
 
 		// Board
 		for (auto i = 0; i < MinesweeperModel::BoardSize(); i++) {
@@ -110,7 +142,7 @@ namespace Minesweeper {
 				continue;
 			}
 
-
+			// Cell
 			switch (model.cellAt(i).value().Type()) {
 			case MinesweeperCell::Cell::Hidden:
 				DrawTexturePro(hidden,
@@ -251,15 +283,16 @@ namespace Minesweeper {
 				break;
 			}
 
+			// Flag State
 			switch (model.cellAt(i).value().State()) {
 			case MinesweeperCell::CellState::Flagged:
 				if (model.State() == MinesweeperModel::GameState::Lost && model.cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
-					DrawTexturePro(flag,
-						Rectangle{ 0, 0, static_cast<float>(flag.width), static_cast<float>(flag.height) },
+					DrawTexturePro(wrongFlag,
+						Rectangle{ 0, 0, static_cast<float>(wrongFlag.width), static_cast<float>(wrongFlag.height) },
 						MinesweeperLayout::cellRect(i),
 						Vector2{ 0 , 0 },
 						0,
-						RED
+						WHITE
 					);
 				}
 				else {
@@ -284,6 +317,38 @@ namespace Minesweeper {
 			}
 			
 		}
+
+		// Mouse
+		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
+
+		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+			if (MinesweeperLayout::cellAt(mousePos)) {
+					DrawRectangleRec(MinesweeperLayout::cellRect(MinesweeperLayout::cellAt(mousePos).value()), Color{ 255, 255, 255, 128 });
+			}
+			
+		}
+
+		// Text
+		Vector2 textPos{ MinesweeperLayout::board().width + 200, MinesweeperLayout::board().height / 2 };
+		float fontSize{ 48 };
+		float spacing{ 1 };
+		std::string textDisplay{};
+
+		switch (model.State()) {
+		case MinesweeperModel::GameState::Playing:
+			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetTime());
+			break;
+		case MinesweeperModel::GameState::Solved:
+			textDisplay = "You Won!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
+			break;
+		case MinesweeperModel::GameState::Lost:
+			textDisplay = "You Lost!!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
+			break;
+		}
+
+		DrawTextEx(font, textDisplay.c_str(), textPos, fontSize, spacing, WHITE);
+
+		// Smiley
 
 	}
 

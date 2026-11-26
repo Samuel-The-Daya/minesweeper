@@ -45,12 +45,20 @@ namespace Minesweeper {
 
 		void flag(int index);
 
+		int cellsFlagged() const;
+
+		void incrementTime();
+
+		int GetTime() const;
+
 	private:
 
 		bool lost{ false };
 
 		int leftClickAmount{ 0 };
 		int rightClickAmount{ 0 };
+
+		float timer{ 0 };
 
 		std::vector<MinesweeperCell> board;
 

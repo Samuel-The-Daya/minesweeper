@@ -14,6 +14,7 @@ namespace Minesweeper {
         Texture2D detonated;
 
         Texture2D flag;
+        Texture2D wrongFlag;
         Texture2D confused;
 
         Texture2D one;
@@ -26,7 +27,7 @@ namespace Minesweeper {
         Texture2D eight;
 
         Texture2D happy;
-        Texture2D celebration;
+        Texture2D solved;
         Texture2D worried;
         Texture2D sad;
 

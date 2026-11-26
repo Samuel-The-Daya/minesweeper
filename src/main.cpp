@@ -20,6 +20,8 @@ namespace Minesweeper {
 		InitWindow(MinesweeperView::windowW(), MinesweeperView::windowH(), "Samuel Daya's Super Cool Minesweeper App");
 		SetTargetFPS(60);
 
+
+
 		// Open a scope !!! This controls the lifetime of the View!
 		{
 			MinesweeperView view;
@@ -27,6 +29,8 @@ namespace Minesweeper {
 			// game loop
 			while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
 			{
+				model.incrementTime();
+
 				controller.handleInput(model);
 
 				BeginDrawing();
