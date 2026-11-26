@@ -147,8 +147,11 @@ namespace Minesweeper {
 		board.clear();
 
 		lost = false;
+
 		leftClickAmount = 0;
 		rightClickAmount = 0;
+
+		timer = 0;
 
 		setupBoard();
 	}
