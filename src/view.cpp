@@ -318,16 +318,6 @@ namespace Minesweeper {
 			
 		}
 
-		// Mouse
-		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
-
-		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
-			if (MinesweeperLayout::cellAt(mousePos)) {
-					DrawRectangleRec(MinesweeperLayout::cellRect(MinesweeperLayout::cellAt(mousePos).value()), Color{ 255, 255, 255, 128 });
-			}
-			
-		}
-
 		// Text
 		Vector2 textPos{ MinesweeperLayout::board().width + 200, MinesweeperLayout::board().height / 2 };
 		float fontSize{ 48 };
@@ -348,7 +338,54 @@ namespace Minesweeper {
 
 		DrawTextEx(font, textDisplay.c_str(), textPos, fontSize, spacing, WHITE);
 
-		// Smiley
+		//Smiley
+		switch (model.State()) {
+		case MinesweeperModel::GameState::Playing:
+			DrawTexturePro(happy,
+				Rectangle{ 0, 0, static_cast<float>(happy.width), static_cast<float>(happy.height) },
+				MinesweeperLayout::smileRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+			break;
+		case MinesweeperModel::GameState::Solved:
+			DrawTexturePro(solved,
+				Rectangle{ 0, 0, static_cast<float>(solved.width), static_cast<float>(solved.height) },
+				MinesweeperLayout::smileRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+			break;
+		case MinesweeperModel::GameState::Lost:
+			DrawTexturePro(sad,
+				Rectangle{ 0, 0, static_cast<float>(sad.width), static_cast<float>(sad.height) },
+				MinesweeperLayout::smileRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+			break;
+		}
+
+		// Mouse
+		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
+
+		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+			if (MinesweeperLayout::cellAt(mousePos)) {
+				DrawRectangleRec(MinesweeperLayout::cellRect(MinesweeperLayout::cellAt(mousePos).value()), Color{ 255, 255, 255, 128 });
+
+				DrawTexturePro(worried,
+					Rectangle{ 0, 0, static_cast<float>(worried.width), static_cast<float>(worried.height) },
+					MinesweeperLayout::smileRect(),
+					Vector2{ 0 , 0 },
+					0,
+					WHITE);
+			}
+
+			if (MinesweeperLayout::onSmiley(mousePos)) {
+				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });
+			}
+
+		}
 
 	}
 

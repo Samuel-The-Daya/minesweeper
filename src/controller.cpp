@@ -17,10 +17,17 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		return;
 	}
 
+	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+		if (MinesweeperLayout::onSmiley(mousePos)) {
+			model.reset();
+		}
+	}
+
 	if (model.State() != MinesweeperModel::GameState::Playing) {
 		return;
 	}
 
+	// Both Clicks
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
@@ -33,6 +40,7 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
+	// Left Click
 	} else if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
@@ -52,6 +60,7 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
+	// Right Click
 	} else if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {

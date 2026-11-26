@@ -18,6 +18,16 @@ namespace Minesweeper {
         return { Left + (CellSize * (index % MinesweeperLayout::referenceLineMax)), Top + static_cast<int>(CellSize * floor(index / MinesweeperLayout::referenceLineMax)), CellSize, CellSize};
     }
 
+    Rectangle MinesweeperLayout::smileRect()
+    {
+        return Rectangle(MinesweeperLayout::board().width + 200, Top, CellSize * 2, CellSize * 2);
+    }
+
+    bool MinesweeperLayout::onSmiley(Vector2 point)
+    {
+        return CheckCollisionPointRec(point, smileRect());
+    }
+
     std::optional<int> MinesweeperLayout::cellAt(Vector2 point)
     {
 

@@ -16,6 +16,10 @@ namespace Minesweeper {
 
         static Rectangle cellRect(int index);
 
+		static Rectangle smileRect();
+
+		static bool onSmiley(Vector2 point);
+
         static std::optional<int> cellAt(Vector2 point);
 	};
 
