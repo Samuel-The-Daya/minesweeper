@@ -25,6 +25,13 @@ namespace Minesweeper {
         Texture2D seven;
         Texture2D eight;
 
+        Texture2D happy;
+        Texture2D celebration;
+        Texture2D worried;
+        Texture2D sad;
+
+        Font font;
+
     public:
 
         MinesweeperView();
