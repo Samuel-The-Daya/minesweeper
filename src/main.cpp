@@ -30,7 +30,6 @@ namespace Minesweeper {
 			while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
 			{
 				model.incrementTime();
-
 				controller.handleInput(model);
 
 				BeginDrawing();
