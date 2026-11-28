@@ -1,6 +1,6 @@
 #pragma once
 
-#include "minesweeper_model.hpp"
+#include "model.hpp"
 #include "controller.hpp"
 #include  "view.hpp"
 

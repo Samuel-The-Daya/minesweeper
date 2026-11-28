@@ -1,7 +1,7 @@
 
 #include "manager.hpp"
 #include "raylib.h"
-#include "minesweeper_model.hpp"
+#include "model.hpp"
 #include "view.hpp"
 #include "controller.hpp"
 

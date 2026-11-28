@@ -1,6 +1,6 @@
 #pragma once
 #include "raylib.h"
-#include "minesweeper_model.hpp"
+#include "model.hpp"
 #include <cassert> // assert()
 
 namespace Minesweeper {

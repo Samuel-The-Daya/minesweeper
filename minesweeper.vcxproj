@@ -302,6 +302,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="src\controller.hpp" />
+    <ClInclude Include="src\layout.hpp" />
     <ClInclude Include="src\manager.hpp" />
     <ClInclude Include="src\minesweeper_cell.hpp" />
     <ClInclude Include="src\minesweeper_layout.hpp" />
@@ -318,7 +319,6 @@
     <ClCompile Include="src\minesweeper_cell.cpp" />
     <ClCompile Include="src\minesweeper_layout.cpp" />
     <ClCompile Include="src\minesweeper_model.cpp" />
-    <ClCompile Include="src\model.cpp" />
     <ClCompile Include="src\sound.cpp" />
     <ClCompile Include="src\view.cpp" />
   </ItemGroup>

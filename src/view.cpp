@@ -1,6 +1,6 @@
 #include "view.hpp"
-#include "minesweeper_model.hpp"
-#include "minesweeper_layout.hpp"
+#include "model.hpp"
+#include "layout.hpp"
 #include "raylib.h"
 
 #include <string>
