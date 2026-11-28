@@ -31,6 +31,10 @@ namespace Minesweeper {
         Texture2D worried;
         Texture2D sad;
 
+        Texture2D boardCover;
+        Texture2D pause;
+        Texture2D play;
+
         Font font;
 
     public:

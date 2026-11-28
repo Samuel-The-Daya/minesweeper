@@ -26,6 +26,12 @@ namespace Minesweeper {
 
 		static bool onSmiley(Vector2 point);
 
+		static bool onPause(Vector2 point);
+
+		static bool onUndo(Vector2 point);
+
+		static bool onReplay(Vector2 point);
+
         static std::optional<int> cellAt(Vector2 point);
 	};
 

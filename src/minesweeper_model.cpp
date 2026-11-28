@@ -169,6 +169,10 @@ namespace Minesweeper {
 			return MinesweeperModel::GameState::Solved;
 		}
 
+		if (paused) {
+			return MinesweeperModel::GameState::Paused;
+		}
+
 		return MinesweeperModel::GameState::Playing;
 	}
 
@@ -352,6 +356,18 @@ namespace Minesweeper {
 			board.push_back(MinesweeperCell{});
 		}
 
+	}
+
+	void MinesweeperModel::pause() {
+
+		switch (paused) {
+		case true:
+			paused = false;
+			return;
+		case false:
+			paused = true;
+			return;
+		}
 	}
 
 	int MinesweeperModel::numberOfFlagNeighbours(int index, int lineMax) const

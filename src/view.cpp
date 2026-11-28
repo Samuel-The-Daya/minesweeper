@@ -31,9 +31,14 @@ namespace Minesweeper {
 		solved = LoadTexture("resources/solved.png");
 		worried = LoadTexture("resources/worried.png");
 		sad = LoadTexture("resources/sad.png");
+		
+		boardCover = LoadTexture("resources/ui/boardCover.png");
+		pause = LoadTexture("resources/ui/pause.png");
+		play = LoadTexture("resources/ui/play.png");
 
 		font = LoadFont("resources/font/comicsams-Regular.otf");
 		font = LoadFontEx("resources/font/comicsams-Regular.otf", 48, NULL, 0);
+
 		
 	}
 
@@ -115,6 +120,18 @@ namespace Minesweeper {
 			UnloadTexture(sad);
 		}
 
+		if (IsTextureValid(boardCover)) {
+			UnloadTexture(boardCover);
+		}
+
+		if (IsTextureValid(pause)) {
+			UnloadTexture(pause);
+		}
+
+		if (IsTextureValid(play)) {
+			UnloadTexture(play);
+		}
+
 		if (IsFontValid(font)) {
 			UnloadFont(font);
 		}
@@ -132,6 +149,9 @@ namespace Minesweeper {
 			break;
 		case MinesweeperModel::GameState::Solved:
 			ClearBackground(GREEN);
+			break;
+		case MinesweeperModel::GameState::Paused:
+			ClearBackground(GRAY);
 			break;
 		}
 
@@ -318,6 +338,33 @@ namespace Minesweeper {
 			
 		}
 
+		// Pause
+		if (model.State() == MinesweeperModel::GameState::Paused) {
+			DrawTexturePro(boardCover,
+				Rectangle{ 0, 0, static_cast<float>(boardCover.width), static_cast<float>(boardCover.height) },
+				MinesweeperLayout::board(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+
+			DrawTexturePro(play,
+				Rectangle{ 0, 0, static_cast<float>(play.width), static_cast<float>(play.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+		}
+		else if (model.State() == MinesweeperModel::GameState::Playing) {
+
+			DrawTexturePro(pause,
+				Rectangle{ 0, 0, static_cast<float>(pause.width), static_cast<float>(pause.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+
+		}
+
 		// Text
 		Vector2 textPos{ MinesweeperLayout::board().width + 200, MinesweeperLayout::board().height / 2 };
 		float fontSize{ 48 };
@@ -333,6 +380,9 @@ namespace Minesweeper {
 			break;
 		case MinesweeperModel::GameState::Lost:
 			textDisplay = "You Lost!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
+			break;
+		case MinesweeperModel::GameState::Paused:
+			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetTime());
 			break;
 		}
 
@@ -364,6 +414,14 @@ namespace Minesweeper {
 				0,
 				WHITE);
 			break;
+		case MinesweeperModel::GameState::Paused:
+			DrawTexturePro(happy,
+				Rectangle{ 0, 0, static_cast<float>(happy.width), static_cast<float>(happy.height) },
+				MinesweeperLayout::smileRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+			break;
 		}
 
 		// Mouse
@@ -388,6 +446,10 @@ namespace Minesweeper {
 
 			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onSmiley(mousePos)) {
 				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });
+			}
+
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onPause(mousePos)) {
+				DrawRectangleRec(MinesweeperLayout::pauseRect(), Color{ 255, 255, 255, 128 });
 			}
 
 		}

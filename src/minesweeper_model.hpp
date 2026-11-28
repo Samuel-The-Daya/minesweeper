@@ -31,6 +31,8 @@ namespace Minesweeper {
 
 		void setupBoard();
 
+		void pause();
+
 		void reset();
 
 		static GameDifficulty Difficulty();
@@ -54,6 +56,7 @@ namespace Minesweeper {
 	private:
 
 		bool lost{ false };
+		bool paused{ false };
 
 		int leftClickAmount{ 0 };
 		int rightClickAmount{ 0 };
