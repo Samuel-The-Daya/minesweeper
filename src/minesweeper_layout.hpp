@@ -18,6 +18,12 @@ namespace Minesweeper {
 
 		static Rectangle smileRect();
 
+		static Rectangle pauseRect();
+
+		static Rectangle undoRect();
+
+		static Rectangle replayRect();
+
 		static bool onSmiley(Vector2 point);
 
         static std::optional<int> cellAt(Vector2 point);
