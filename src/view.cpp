@@ -387,12 +387,14 @@ namespace Minesweeper {
 		}
 
 		// Undo
-		DrawTexturePro(undo,
-			Rectangle{ 0, 0, static_cast<float>(undo.width), static_cast<float>(undo.height) },
-			MinesweeperLayout::undoRect(),
-			Vector2{ 0 , 0 },
-			0,
-			WHITE);
+		if (model.State() != MinesweeperModel::GameState::Paused) {
+			DrawTexturePro(undo,
+				Rectangle{ 0, 0, static_cast<float>(undo.width), static_cast<float>(undo.height) },
+				MinesweeperLayout::undoRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+		}
 
 		// Text
 		Vector2 textPos{ MinesweeperLayout::board().width + 200, MinesweeperLayout::board().height / 2 };
@@ -484,7 +486,7 @@ namespace Minesweeper {
 				DrawRectangleRec(MinesweeperLayout::pauseRect(), Color{ 255, 255, 255, 128 });
 			}
 
-			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos)) {
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos) && model.State() != MinesweeperModel::GameState::Paused) {
 				DrawRectangleRec(MinesweeperLayout::undoRect(), Color{ 255, 255, 255, 128 });
 			}
 

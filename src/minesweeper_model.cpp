@@ -164,7 +164,9 @@ namespace Minesweeper {
 		}
 
 		inputQueue.erase(inputQueue.end() - 1);
-
+		
+		lost = false;
+		
 		board.clear();
 		setupBoard();
 

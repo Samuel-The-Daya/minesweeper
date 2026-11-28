@@ -23,7 +23,7 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 			model.reset();
 		}
 
-		if (MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos)) {
+		if (MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos) && model.State() != MinesweeperModel::GameState::Paused) {
 			model.undo();
 		}
 
