@@ -22,8 +22,10 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 			model.reset();
 		}
 
-		if (MinesweeperLayout::onPause(mousePos)) {
-			model.pause();
+		if (model.State() != MinesweeperModel::GameState::Solved && model.State() != MinesweeperModel::GameState::Lost) {
+			if (MinesweeperLayout::onPause(mousePos)) {
+				model.pause();
+			}
 		}
 	}
 

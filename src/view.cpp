@@ -376,7 +376,7 @@ namespace Minesweeper {
 			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetTime());
 			break;
 		case MinesweeperModel::GameState::Solved:
-			textDisplay = "You Won!!!n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
+			textDisplay = "You Won!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
 			break;
 		case MinesweeperModel::GameState::Lost:
 			textDisplay = "You Lost!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
@@ -448,7 +448,7 @@ namespace Minesweeper {
 				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });
 			}
 
-			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onPause(mousePos)) {
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onPause(mousePos) && model.State() == MinesweeperModel::GameState::Playing) {
 				DrawRectangleRec(MinesweeperLayout::pauseRect(), Color{ 255, 255, 255, 128 });
 			}
 
