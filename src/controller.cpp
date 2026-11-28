@@ -1,6 +1,6 @@
 #include "controller.hpp"
 #include "raylib.h"
-#include "minesweeper_layout.hpp"
+#include "layout.hpp"
 
 void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
@@ -28,7 +28,7 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 	}
 
 	// Both Clicks
-	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
+	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && IsMouseButtonReleased(MOUSE_BUTTON_RIGHT) || IsMouseButtonReleased(MOUSE_BUTTON_RIGHT) && IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
 			return;
