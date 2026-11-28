@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "minesweeper_cell.hpp"
+#include "inputRecord.hpp"
 #include <optional>
 
 
@@ -34,6 +35,10 @@ namespace Minesweeper {
 		void pause();
 
 		void reset();
+
+		void undo();
+
+		void replay();
 
 		static GameDifficulty Difficulty();
 
@@ -68,6 +73,8 @@ namespace Minesweeper {
 		std::vector<MinesweeperCell> board;
 
 		std::vector<int> possibleMineLocations;
+
+		std::vector<InputRecord> inputQueue;
 
 		void initializeNeighbours(int index, int lineMax);
 
