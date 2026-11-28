@@ -349,6 +349,10 @@ namespace Minesweeper {
 
 	void MinesweeperModel::setupBoard() {
 
+		seed = GetRandomValue(0, 314159);
+
+		SetRandomSeed(seed);
+
 		int minePlaced{ 0 };
 
 		for (auto i = 0; i < BoardSize(); i++) {

@@ -61,6 +61,8 @@ namespace Minesweeper {
 		int leftClickAmount{ 0 };
 		int rightClickAmount{ 0 };
 
+		int seed{};
+
 		float timer{ 0 };
 
 		std::vector<MinesweeperCell> board;
