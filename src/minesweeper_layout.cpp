@@ -28,14 +28,13 @@ namespace Minesweeper {
         return Rectangle(Left + MinesweeperLayout::board().width / 2 - (CellSize / 2), Top + MinesweeperLayout::board().height, CellSize, CellSize);
     }
 
-    bool MinesweeperLayout::onSmiley(Vector2 point)
-    {
-        return CheckCollisionPointRec(point, smileRect());
+    Rectangle MinesweeperLayout::undoRect() {
+        return Rectangle(Left + MinesweeperLayout::board().width / 2 - (CellSize / 2) + CellSize, Top + MinesweeperLayout::board().height, CellSize, CellSize);
     }
 
-    bool MinesweeperLayout::onPause(Vector2 point)
+    bool MinesweeperLayout::onRect(Rectangle rect, Vector2 point)
     {
-        return CheckCollisionPointRec(point, pauseRect());
+        return CheckCollisionPointRec(point, rect);
     }
 
     std::optional<int> MinesweeperLayout::cellAt(Vector2 point)

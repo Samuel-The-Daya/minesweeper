@@ -3,8 +3,7 @@
 #include <optional>
 #include <vector>
 #include "raylib.h"
-
-#include <iostream>
+#include "inputRecord.hpp"
 
 namespace Minesweeper {
 
@@ -146,13 +145,51 @@ namespace Minesweeper {
 		board.clear();
 
 		lost = false;
+		paused = false;
 
 		leftClickAmount = 0;
 		rightClickAmount = 0;
 
 		timer = 0;
 
+		seed = GetRandomValue(0, 314159);
+
 		setupBoard();
+	}
+
+	void MinesweeperModel::undo() {
+
+		inputQueue.erase(inputQueue.end());
+
+		setupBoard();
+
+		for (auto i = 0; i < inputQueue.size(); i++) {
+
+			switch (inputQueue[i].RecordedInput()) {
+			case InputRecord::InputType::FirstClick:
+				firstClick(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				break;
+			case InputRecord::InputType::Reveal:
+				reveal(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				break;
+			case InputRecord::InputType::Flag:
+				flag(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value());
+				break;
+			case InputRecord::InputType::Chord:
+				chord(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				break;
+			}
+		}
+	}
+
+	void MinesweeperModel::replay() {
+
+	}
+
+	void MinesweeperModel::addInputToQueue(InputRecord input) {
+	
+		inputQueue.push_back(input);
+
 	}
 
 	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
@@ -160,6 +197,10 @@ namespace Minesweeper {
 	}
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
+
+		if (replaying) {
+			return MinesweeperModel::GameState::Replaying;
+		}
 
 		if (lost) {
 			return MinesweeperModel::GameState::Lost;
@@ -348,8 +389,6 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::setupBoard() {
-
-		seed = GetRandomValue(0, 314159);
 
 		SetRandomSeed(seed);
 

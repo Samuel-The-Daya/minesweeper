@@ -18,12 +18,12 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 	}
 
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-		if (MinesweeperLayout::onSmiley(mousePos)) {
+		if (MinesweeperLayout::onRect(MinesweeperLayout::smileRect(), mousePos)) {
 			model.reset();
 		}
 
 		if (model.State() != MinesweeperModel::GameState::Solved && model.State() != MinesweeperModel::GameState::Lost) {
-			if (MinesweeperLayout::onPause(mousePos)) {
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
 				model.pause();
 			}
 		}

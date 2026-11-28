@@ -384,6 +384,9 @@ namespace Minesweeper {
 		case MinesweeperModel::GameState::Paused:
 			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetTime());
 			break;
+		case MinesweeperModel::GameState::Replaying:
+			textDisplay = "Replaying...";
+			break;
 		}
 
 		DrawTextEx(font, textDisplay.c_str(), textPos, fontSize, spacing, WHITE);
@@ -444,11 +447,11 @@ namespace Minesweeper {
 
 			
 
-			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onSmiley(mousePos)) {
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::smileRect(), mousePos)) {
 				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });
 			}
 
-			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onPause(mousePos) && model.State() == MinesweeperModel::GameState::Playing) {
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos) && model.State() == MinesweeperModel::GameState::Playing) {
 				DrawRectangleRec(MinesweeperLayout::pauseRect(), Color{ 255, 255, 255, 128 });
 			}
 

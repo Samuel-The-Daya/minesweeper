@@ -34,6 +34,10 @@ namespace Minesweeper {
         Texture2D boardCover;
         Texture2D pause;
         Texture2D play;
+        Texture2D undo;
+        Texture2D replay;
+        Texture2D stop;
+        Texture2D leave;
 
         Font font;
 

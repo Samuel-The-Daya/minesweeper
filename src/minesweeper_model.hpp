@@ -27,7 +27,7 @@ namespace Minesweeper {
 
 		static int BoardSize();
 
-		enum class GameState { Playing, Paused, Solved, Lost };
+		enum class GameState { Playing, Paused, Solved, Lost, Replaying };
 		enum class GameDifficulty { Beginner, Intermediate, Expert, Samuel};
 
 		void setupBoard();
@@ -39,6 +39,8 @@ namespace Minesweeper {
 		void undo();
 
 		void replay();
+
+		void addInputToQueue(InputRecord input);
 
 		static GameDifficulty Difficulty();
 
@@ -62,11 +64,12 @@ namespace Minesweeper {
 
 		bool lost{ false };
 		bool paused{ false };
+		bool replaying{ false };
 
 		int leftClickAmount{ 0 };
 		int rightClickAmount{ 0 };
 
-		int seed{};
+		int seed{ GetRandomValue(0, 314159) };
 
 		float timer{ 0 };
 
