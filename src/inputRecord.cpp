@@ -3,16 +3,11 @@
 
 namespace Minesweeper {
 
+	InputRecord::InputRecord(InputType input, Vector2 mousePos) : 
+		recordedInput{ input }, recordedMousePos{ mousePos }
+	{}
 
-
-	void InputRecord::RecordInput(InputType input, Vector2 mousePos) {
-
-		recordedInput = input;
-		recordedMousePos = mousePos;
-
-	}
-
-	InputType InputRecord::RecordedInput() const {
+	InputRecord::InputType InputRecord::RecordedInput() const {
 		return recordedInput;
 	}
 

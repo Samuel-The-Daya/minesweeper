@@ -159,8 +159,13 @@ namespace Minesweeper {
 
 	void MinesweeperModel::undo() {
 
-		inputQueue.erase(inputQueue.end());
+		if (inputQueue.size() == 0) {
+			return;
+		}
 
+		inputQueue.erase(inputQueue.end() - 1);
+
+		board.clear();
 		setupBoard();
 
 		for (auto i = 0; i < inputQueue.size(); i++) {

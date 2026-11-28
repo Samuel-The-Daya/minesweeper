@@ -35,6 +35,11 @@ namespace Minesweeper {
 		boardCover = LoadTexture("resources/ui/boardCover.png");
 		pause = LoadTexture("resources/ui/pause.png");
 		play = LoadTexture("resources/ui/play.png");
+		undo = LoadTexture("resources/ui/undo.png");
+		replay = LoadTexture("resources/ui/replay.png");
+		stop = LoadTexture("resources/ui/stop.png");
+		leave = LoadTexture("resources/ui/exit.png");
+		
 
 		font = LoadFont("resources/font/comicsams-Regular.otf");
 		font = LoadFontEx("resources/font/comicsams-Regular.otf", 48, NULL, 0);
@@ -130,6 +135,22 @@ namespace Minesweeper {
 
 		if (IsTextureValid(play)) {
 			UnloadTexture(play);
+		}
+
+		if (IsTextureValid(undo)) {
+			UnloadTexture(undo);
+		}
+
+		if (IsTextureValid(replay)) {
+			UnloadTexture(replay);
+		}
+
+		if (IsTextureValid(stop)) {
+			UnloadTexture(stop);
+		}
+
+		if (IsTextureValid(leave)) {
+			UnloadTexture(leave);
 		}
 
 		if (IsFontValid(font)) {
@@ -365,6 +386,14 @@ namespace Minesweeper {
 
 		}
 
+		// Undo
+		DrawTexturePro(undo,
+			Rectangle{ 0, 0, static_cast<float>(undo.width), static_cast<float>(undo.height) },
+			MinesweeperLayout::undoRect(),
+			Vector2{ 0 , 0 },
+			0,
+			WHITE);
+
 		// Text
 		Vector2 textPos{ MinesweeperLayout::board().width + 200, MinesweeperLayout::board().height / 2 };
 		float fontSize{ 48 };
@@ -391,7 +420,7 @@ namespace Minesweeper {
 
 		DrawTextEx(font, textDisplay.c_str(), textPos, fontSize, spacing, WHITE);
 
-		//Smiley
+		// Smiley
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Playing:
 			DrawTexturePro(happy,
@@ -453,6 +482,10 @@ namespace Minesweeper {
 
 			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos) && model.State() == MinesweeperModel::GameState::Playing) {
 				DrawRectangleRec(MinesweeperLayout::pauseRect(), Color{ 255, 255, 255, 128 });
+			}
+
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos)) {
+				DrawRectangleRec(MinesweeperLayout::undoRect(), Color{ 255, 255, 255, 128 });
 			}
 
 		}

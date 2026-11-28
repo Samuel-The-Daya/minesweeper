@@ -1,6 +1,7 @@
 #include "controller.hpp"
 #include "raylib.h"
 #include "layout.hpp"
+#include "inputRecord.hpp"
 
 void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
@@ -20,6 +21,10 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 		if (MinesweeperLayout::onRect(MinesweeperLayout::smileRect(), mousePos)) {
 			model.reset();
+		}
+
+		if (MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos)) {
+			model.undo();
 		}
 
 		if (model.State() != MinesweeperModel::GameState::Solved && model.State() != MinesweeperModel::GameState::Lost) {
@@ -44,6 +49,8 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 			return;
 		}
 
+		model.addInputToQueue(InputRecord{ InputRecord::InputType::Chord, mousePos });
+
 		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
 	// Left Click
@@ -59,10 +66,13 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		if (model.leftClicks() == 0) {
 
+			model.addInputToQueue(InputRecord{ InputRecord::InputType::FirstClick, mousePos });
 			model.firstClick(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 		}
 
 		model.addLeftClick();
+
+		model.addInputToQueue(InputRecord{ InputRecord::InputType::Reveal, mousePos });
 
 		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
@@ -78,6 +88,8 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		}
 
 		model.addRightClick();
+
+		model.addInputToQueue(InputRecord{ InputRecord::InputType::Flag, mousePos });
 
 		model.flag(MinesweeperLayout::cellAt(mousePos).value());
 

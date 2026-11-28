@@ -9,7 +9,7 @@ namespace Minesweeper {
 
 		enum InputType { Reveal, Flag, Chord, FirstClick };
 
-		void RecordInput(InputType input, Vector2 mousePos);
+		InputRecord(InputType input, Vector2 mousePos);
 		
 		InputType RecordedInput() const;
 		Vector2 RecordedMousePos() const;
