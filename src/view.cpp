@@ -360,6 +360,37 @@ namespace Minesweeper {
 		}
 
 		// Pause
+		switch (model.State()) {
+		case MinesweeperModel::GameState::Playing:
+			DrawTexturePro(pause,
+				Rectangle{ 0, 0, static_cast<float>(pause.width), static_cast<float>(pause.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+			break;
+		case MinesweeperModel::GameState::Solved:
+			break;
+		case MinesweeperModel::GameState::Lost:
+			break;
+		case MinesweeperModel::GameState::Paused:
+			DrawTexturePro(boardCover,
+				Rectangle{ 0, 0, static_cast<float>(boardCover.width), static_cast<float>(boardCover.height) },
+				MinesweeperLayout::board(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+
+			DrawTexturePro(play,
+				Rectangle{ 0, 0, static_cast<float>(play.width), static_cast<float>(play.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+			break;
+		case MinesweeperModel::GameState::Replaying:
+			break;
+		}
 		if (model.State() == MinesweeperModel::GameState::Paused) {
 			DrawTexturePro(boardCover,
 				Rectangle{ 0, 0, static_cast<float>(boardCover.width), static_cast<float>(boardCover.height) },
@@ -387,7 +418,7 @@ namespace Minesweeper {
 		}
 
 		// Undo
-		if (model.State() != MinesweeperModel::GameState::Paused) {
+		if (model.State() != MinesweeperModel::GameState::Paused && model.State() != MinesweeperModel::GameState::Replaying) {
 			DrawTexturePro(undo,
 				Rectangle{ 0, 0, static_cast<float>(undo.width), static_cast<float>(undo.height) },
 				MinesweeperLayout::undoRect(),
@@ -482,7 +513,7 @@ namespace Minesweeper {
 				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });
 			}
 
-			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos) && model.State() == MinesweeperModel::GameState::Playing) {
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
 				DrawRectangleRec(MinesweeperLayout::pauseRect(), Color{ 255, 255, 255, 128 });
 			}
 
