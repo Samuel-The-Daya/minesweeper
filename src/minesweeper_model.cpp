@@ -5,6 +5,8 @@
 #include "raylib.h"
 #include "inputRecord.hpp"
 
+#include <iostream>
+
 namespace Minesweeper {
 
 	MinesweeperModel::MinesweeperModel()
@@ -147,6 +149,10 @@ namespace Minesweeper {
 		lost = false;
 		paused = false;
 
+		replaying = false;
+		inputQueue.clear();
+
+
 		leftClickAmount = 0;
 		rightClickAmount = 0;
 
@@ -190,6 +196,14 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::replay() {
+
+		lost = false;
+		replayIndex = 0;
+
+		board.clear();
+		setupBoard();
+		
+		replaying = true;
 
 	}
 
@@ -296,16 +310,75 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::incrementTime() {
+
+		std::cout << GetTime();
 		
 		if (State() == MinesweeperModel::GameState::Playing && leftClicks() > 0) {
 			timer += GetFrameTime();
 		}
 
+		if (State() == MinesweeperModel::GameState::Replaying) {
+
+			if (static_cast<int>(GetTime()) % 2 == 0) {
+
+				switch (inputQueue[replayIndex].RecordedInput()) {
+				case InputRecord::InputType::FirstClick:
+					firstClick(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					break;
+				case InputRecord::InputType::Reveal:
+					reveal(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					break;
+				case InputRecord::InputType::Flag:
+					flag(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value());
+					break;
+				case InputRecord::InputType::Chord:
+					chord(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					break;
+				}
+
+				if (replayIndex < inputQueue.size() - 2) {
+					replayIndex++;
+				}
+				else {
+					endReplay();
+				}
+
+			}
+		}
+
 	}
 
-	int MinesweeperModel::GetTime() const {
+	int MinesweeperModel::GetGameTime() const {
 
 		return timer;
+	}
+
+	void MinesweeperModel::endReplay() {
+
+		lost = false;
+		replaying = false;
+
+		board.clear();
+		setupBoard();
+
+		for (auto i = 0; i < inputQueue.size() - 1; i++) {
+
+			switch (inputQueue[i].RecordedInput()) {
+			case InputRecord::InputType::FirstClick:
+				firstClick(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				break;
+			case InputRecord::InputType::Reveal:
+				reveal(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				break;
+			case InputRecord::InputType::Flag:
+				flag(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value());
+				break;
+			case InputRecord::InputType::Chord:
+				chord(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				break;
+			}
+		}
+
 	}
 
 	void MinesweeperModel::chord(int index, int lineMax) {

@@ -28,9 +28,25 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		}
 
 		if (model.State() != MinesweeperModel::GameState::Solved && model.State() != MinesweeperModel::GameState::Lost) {
+			
 			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
 				model.pause();
 			}
+
+		}
+		else if (model.State() != MinesweeperModel::GameState::Replaying){
+
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
+				model.replay();
+			}
+
+		}
+		else if (model.State() == MinesweeperModel::GameState::Replaying) {
+
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
+				model.endReplay();
+			}
+
 		}
 	}
 

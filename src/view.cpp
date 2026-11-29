@@ -174,6 +174,9 @@ namespace Minesweeper {
 		case MinesweeperModel::GameState::Paused:
 			ClearBackground(GRAY);
 			break;
+		case MinesweeperModel::GameState::Replaying:
+			ClearBackground(DARKGRAY);
+			break;
 		}
 
 		// Board
@@ -370,8 +373,20 @@ namespace Minesweeper {
 				WHITE);
 			break;
 		case MinesweeperModel::GameState::Solved:
+			DrawTexturePro(replay,
+				Rectangle{ 0, 0, static_cast<float>(replay.width), static_cast<float>(replay.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
 			break;
 		case MinesweeperModel::GameState::Lost:
+			DrawTexturePro(play,
+				Rectangle{ 0, 0, static_cast<float>(replay.width), static_cast<float>(replay.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
 			break;
 		case MinesweeperModel::GameState::Paused:
 			DrawTexturePro(boardCover,
@@ -389,32 +404,15 @@ namespace Minesweeper {
 				WHITE);
 			break;
 		case MinesweeperModel::GameState::Replaying:
+
+			DrawTexturePro(stop,
+				Rectangle{ 0, 0, static_cast<float>(stop.width), static_cast<float>(stop.height) },
+				MinesweeperLayout::pauseRect(),
+				Vector2{ 0 , 0 },
+				0,
+				WHITE);
+
 			break;
-		}
-		if (model.State() == MinesweeperModel::GameState::Paused) {
-			DrawTexturePro(boardCover,
-				Rectangle{ 0, 0, static_cast<float>(boardCover.width), static_cast<float>(boardCover.height) },
-				MinesweeperLayout::board(),
-				Vector2{ 0 , 0 },
-				0,
-				WHITE);
-
-			DrawTexturePro(play,
-				Rectangle{ 0, 0, static_cast<float>(play.width), static_cast<float>(play.height) },
-				MinesweeperLayout::pauseRect(),
-				Vector2{ 0 , 0 },
-				0,
-				WHITE);
-		}
-		else if (model.State() == MinesweeperModel::GameState::Playing) {
-
-			DrawTexturePro(pause,
-				Rectangle{ 0, 0, static_cast<float>(pause.width), static_cast<float>(pause.height) },
-				MinesweeperLayout::pauseRect(),
-				Vector2{ 0 , 0 },
-				0,
-				WHITE);
-
 		}
 
 		// Undo
@@ -435,16 +433,16 @@ namespace Minesweeper {
 
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Playing:
-			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetTime());
+			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetGameTime());
 			break;
 		case MinesweeperModel::GameState::Solved:
-			textDisplay = "You Won!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
+			textDisplay = "You Won!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetGameTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
 			break;
 		case MinesweeperModel::GameState::Lost:
-			textDisplay = "You Lost!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
+			textDisplay = "You Lost!!!\n\nMines : " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nFinal Time : " + std::to_string(model.GetGameTime()) + "\nLeft-Click Count: " + std::to_string(model.leftClicks()) + "\nRight-Click Count: " + std::to_string(model.rightClicks());
 			break;
 		case MinesweeperModel::GameState::Paused:
-			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetTime());
+			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetGameTime());
 			break;
 		case MinesweeperModel::GameState::Replaying:
 			textDisplay = "Replaying...";

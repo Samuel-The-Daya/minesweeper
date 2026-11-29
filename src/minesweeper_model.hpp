@@ -58,7 +58,9 @@ namespace Minesweeper {
 
 		void incrementTime();
 
-		int GetTime() const;
+		int GetGameTime() const;
+
+		void endReplay();
 
 	private:
 
@@ -72,6 +74,7 @@ namespace Minesweeper {
 		int seed{ GetRandomValue(0, 314159) };
 
 		float timer{ 0 };
+		int replayIndex{ 0 };
 
 		std::vector<MinesweeperCell> board;
 
