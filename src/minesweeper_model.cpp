@@ -5,8 +5,6 @@
 #include "raylib.h"
 #include "inputRecord.hpp"
 
-#include <iostream>
-
 namespace Minesweeper {
 
 	MinesweeperModel::MinesweeperModel()
@@ -150,6 +148,7 @@ namespace Minesweeper {
 		paused = false;
 
 		replaying = false;
+		replayTimer = 0;
 		inputQueue.clear();
 
 
@@ -310,8 +309,6 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::incrementTime() {
-
-		std::cout << GetTime();
 		
 		if (State() == MinesweeperModel::GameState::Playing && leftClicks() > 0) {
 			timer += GetFrameTime();
@@ -319,7 +316,9 @@ namespace Minesweeper {
 
 		if (State() == MinesweeperModel::GameState::Replaying) {
 
-			if (static_cast<int>(GetTime()) % 2 == 0) {
+			replayTimer += GetFrameTime();
+
+			if (static_cast<int>(replayTimer) % 500 == 0) {
 
 				switch (inputQueue[replayIndex].RecordedInput()) {
 				case InputRecord::InputType::FirstClick:
@@ -336,11 +335,12 @@ namespace Minesweeper {
 					break;
 				}
 
-				if (replayIndex < inputQueue.size() - 2) {
+				if (replayIndex < inputQueue.size() - 1) {
 					replayIndex++;
 				}
 				else {
-					endReplay();
+					replaying = false;
+					replayTimer = 0;
 				}
 
 			}
@@ -357,11 +357,12 @@ namespace Minesweeper {
 
 		lost = false;
 		replaying = false;
+		replayTimer = 0;
 
 		board.clear();
 		setupBoard();
 
-		for (auto i = 0; i < inputQueue.size() - 1; i++) {
+		for (auto i = 0; i < inputQueue.size(); i++) {
 
 			switch (inputQueue[i].RecordedInput()) {
 			case InputRecord::InputType::FirstClick:

@@ -75,6 +75,7 @@ namespace Minesweeper {
 
 		float timer{ 0 };
 		int replayIndex{ 0 };
+		float replayTimer{ 0 };
 
 		std::vector<MinesweeperCell> board;
 

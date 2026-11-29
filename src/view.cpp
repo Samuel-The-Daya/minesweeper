@@ -381,7 +381,7 @@ namespace Minesweeper {
 				WHITE);
 			break;
 		case MinesweeperModel::GameState::Lost:
-			DrawTexturePro(play,
+			DrawTexturePro(replay,
 				Rectangle{ 0, 0, static_cast<float>(replay.width), static_cast<float>(replay.height) },
 				MinesweeperLayout::pauseRect(),
 				Vector2{ 0 , 0 },

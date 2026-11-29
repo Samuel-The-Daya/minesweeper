@@ -23,31 +23,38 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 			model.reset();
 		}
 
-		if (MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos) && model.State() != MinesweeperModel::GameState::Paused) {
+		if (MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos) && model.State() != MinesweeperModel::GameState::Paused || MinesweeperLayout::onRect(MinesweeperLayout::undoRect(), mousePos) && model.State() != MinesweeperModel::GameState::Replaying) {
 			model.undo();
 		}
 
-		if (model.State() != MinesweeperModel::GameState::Solved && model.State() != MinesweeperModel::GameState::Lost) {
-			
-			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
-				model.pause();
-			}
-
-		}
-		else if (model.State() != MinesweeperModel::GameState::Replaying){
-
-			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
-				model.replay();
-			}
-
-		}
-		else if (model.State() == MinesweeperModel::GameState::Replaying) {
-
+		switch (model.State()) {
+		case MinesweeperModel::GameState::Replaying:
 			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
 				model.endReplay();
 			}
-
+			break;
+		case MinesweeperModel::GameState::Playing:
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
+				model.pause();
+			}
+			break;
+		case MinesweeperModel::GameState::Solved:
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
+				model.replay();
+			}
+			break;
+		case MinesweeperModel::GameState::Lost:
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
+				model.replay();
+			}
+			break;
+		case MinesweeperModel::GameState::Paused:
+			if (MinesweeperLayout::onRect(MinesweeperLayout::pauseRect(), mousePos)) {
+				model.pause();
+			}
+			break;
 		}
+
 	}
 
 	if (model.State() != MinesweeperModel::GameState::Playing) {
