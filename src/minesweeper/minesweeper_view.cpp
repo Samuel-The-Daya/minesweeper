@@ -1,6 +1,6 @@
-#include "view.hpp"
-#include "model.hpp"
-#include "layout.hpp"
+#include "minesweeper_view.hpp"
+#include "minesweeper_model.hpp"
+#include "minesweeper_layout.hpp"
 #include "raylib.h"
 
 #include <string>
@@ -31,7 +31,7 @@ namespace Minesweeper {
 		solved = LoadTexture("resources/solved.png");
 		worried = LoadTexture("resources/worried.png");
 		sad = LoadTexture("resources/sad.png");
-		
+
 		boardCover = LoadTexture("resources/ui/boardCover.png");
 		pause = LoadTexture("resources/ui/pause.png");
 		play = LoadTexture("resources/ui/play.png");
@@ -39,12 +39,12 @@ namespace Minesweeper {
 		replay = LoadTexture("resources/ui/replay.png");
 		stop = LoadTexture("resources/ui/stop.png");
 		leave = LoadTexture("resources/ui/exit.png");
-		
+
 
 		font = LoadFont("resources/font/comicsams-Regular.otf");
 		font = LoadFontEx("resources/font/comicsams-Regular.otf", 48, NULL, 0);
 
-		
+
 	}
 
 	MinesweeperView::~MinesweeperView() {
@@ -163,25 +163,25 @@ namespace Minesweeper {
 
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Lost:
-			ClearBackground(RED);
+			ClearBackground(DARKGRAY);
 			break;
 		case MinesweeperModel::GameState::Playing:
 			ClearBackground(GRAY);
 			break;
 		case MinesweeperModel::GameState::Solved:
-			ClearBackground(GREEN);
+			ClearBackground(DARKGREEN);
 			break;
 		case MinesweeperModel::GameState::Paused:
 			ClearBackground(GRAY);
 			break;
 		case MinesweeperModel::GameState::Replaying:
-			ClearBackground(DARKGRAY);
+			ClearBackground(GRAY);
 			break;
 		}
 
 		// Board
 		for (auto i = 0; i < MinesweeperModel::BoardSize(); i++) {
-			
+
 			if (!model.cellAt(i)) {
 				continue;
 			}
@@ -359,7 +359,7 @@ namespace Minesweeper {
 				);
 				break;
 			}
-			
+
 		}
 
 		// Pause
@@ -490,7 +490,7 @@ namespace Minesweeper {
 		// Mouse
 		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
 
-		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT) ) {
+		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
 			if (MinesweeperLayout::cellAt(mousePos) && model.State() == MinesweeperModel::GameState::Playing) {
 				DrawRectangleRec(MinesweeperLayout::cellRect(MinesweeperLayout::cellAt(mousePos).value()), Color{ 255, 255, 255, 128 });
 
@@ -505,7 +505,7 @@ namespace Minesweeper {
 
 			}
 
-			
+
 
 			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::smileRect(), mousePos)) {
 				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });

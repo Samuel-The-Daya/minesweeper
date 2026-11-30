@@ -1,4 +1,4 @@
-#include "model.hpp"
+#include "minesweeper_model.hpp"
 #include "minesweeper_layout.hpp"
 #include <optional>
 #include <vector>

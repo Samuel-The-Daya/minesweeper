@@ -1,6 +1,6 @@
-#include "controller.hpp"
+#include "minesweeper_controller.hpp"
 #include "raylib.h"
-#include "layout.hpp"
+#include "minesweeper_layout.hpp"
 #include "inputRecord.hpp"
 
 void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
@@ -8,8 +8,8 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 	mousePos = Vector2{ static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
 
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-		
-		clickedMousePos = Vector2{static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
+
+		clickedMousePos = Vector2{ static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
 
 	}
 
@@ -76,8 +76,9 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
-	// Left Click
-	} else if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+		// Left Click
+	}
+	else if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
 			return;
@@ -99,8 +100,9 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
 
-	// Right Click
-	} else if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
+		// Right Click
+	}
+	else if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
 
 		if (!MinesweeperLayout::cellAt(mousePos) || !MinesweeperLayout::cellAt(clickedMousePos)) {
 			return;

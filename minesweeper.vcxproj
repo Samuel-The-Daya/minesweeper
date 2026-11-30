@@ -302,27 +302,29 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="src\controller.hpp" />
-    <ClInclude Include="src\inputRecord.hpp" />
     <ClInclude Include="src\layout.hpp" />
     <ClInclude Include="src\manager.hpp" />
-    <ClInclude Include="src\minesweeper_cell.hpp" />
-    <ClInclude Include="src\minesweeper_layout.hpp" />
-    <ClInclude Include="src\minesweeper_model.hpp" />
+    <ClInclude Include="src\minesweeper\inputRecord.hpp" />
+    <ClInclude Include="src\minesweeper\minesweeper_cell.hpp" />
+    <ClInclude Include="src\minesweeper\minesweeper_controller.hpp" />
+    <ClInclude Include="src\minesweeper\minesweeper_layout.hpp" />
+    <ClInclude Include="src\minesweeper\minesweeper_model.hpp" />
+    <ClInclude Include="src\minesweeper\minesweeper_view.hpp" />
     <ClInclude Include="src\model.hpp" />
     <ClInclude Include="src\resource_dir.h" />
     <ClInclude Include="src\sound.hpp" />
     <ClInclude Include="src\view.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\controller.cpp" />
-    <ClCompile Include="src\inputRecord.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\manager.cpp" />
-    <ClCompile Include="src\minesweeper_cell.cpp" />
-    <ClCompile Include="src\minesweeper_layout.cpp" />
-    <ClCompile Include="src\minesweeper_model.cpp" />
+    <ClCompile Include="src\minesweeper\inputRecord.cpp" />
+    <ClCompile Include="src\minesweeper\minesweeper_cell.cpp" />
+    <ClCompile Include="src\minesweeper\minesweeper_controller.cpp" />
+    <ClCompile Include="src\minesweeper\minesweeper_layout.cpp" />
+    <ClCompile Include="src\minesweeper\minesweeper_model.cpp" />
+    <ClCompile Include="src\minesweeper\minesweeper_view.cpp" />
     <ClCompile Include="src\sound.cpp" />
-    <ClCompile Include="src\view.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\icon.ico" />
