@@ -4,14 +4,9 @@
 #include "controller.hpp"
 #include  "view.hpp"
 
-namespace Main {
+class Manager {
 
-	class Manager {
-
-	public:
-		void start();
-		void update();
-
-	};
-
-}
+public:
+	void start();
+	static void update();
+};

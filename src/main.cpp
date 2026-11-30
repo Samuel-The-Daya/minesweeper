@@ -2,7 +2,7 @@
 
 int main()
 {
-	Main::Manager game;
+	Manager game;
 
 	game.start();
 	game.update();

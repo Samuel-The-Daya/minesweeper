@@ -4,11 +4,26 @@
     <Filter Include="Source Files">
       <UniqueIdentifier>{E9C7FDCE-D52A-8D73-7EB0-C5296AF258F6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\minesweeper">
+      <UniqueIdentifier>{3C75AAB2-289A-F932-51E5-DEC23D69F850}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{21EB8090-0D4E-1035-B6D3-48EBA215DCB7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\minesweeper">
+      <UniqueIdentifier>{742CC42B-6051-13AC-899C-F83B752012CA}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Game Resource Files">
       <UniqueIdentifier>{BAF00917-2652-E724-AFBF-2DD71B201EE4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game Resource Files\font">
+      <UniqueIdentifier>{20CA2B70-0CEF-7AF0-353A-608021BE790E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game Resource Files\numbers">
+      <UniqueIdentifier>{65B5D7E8-D1C2-05CF-5AA9-01BAC6B5D185}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game Resource Files\ui">
+      <UniqueIdentifier>{E7C56A2A-D3BF-937C-BC2C-2A8DA8C5F9E8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Windows Resource Files">
       <UniqueIdentifier>{6B659E97-575F-C7E9-40CC-5DFA2C652D56}</UniqueIdentifier>
@@ -18,40 +33,40 @@
     <ClInclude Include="src\controller.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\layout.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\manager.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\minesweeper\inputRecord.hpp">
+      <Filter>Header Files\minesweeper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\minesweeper\minesweeper_cell.hpp">
+      <Filter>Header Files\minesweeper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\minesweeper\minesweeper_controller.hpp">
+      <Filter>Header Files\minesweeper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\minesweeper\minesweeper_layout.hpp">
+      <Filter>Header Files\minesweeper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\minesweeper\minesweeper_model.hpp">
+      <Filter>Header Files\minesweeper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\minesweeper\minesweeper_view.hpp">
+      <Filter>Header Files\minesweeper</Filter>
+    </ClInclude>
     <ClInclude Include="src\model.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\resource_dir.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\view.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="src\sound.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\manager.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\layout.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\minesweeper\inputRecord.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\minesweeper\minesweeper_cell.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\minesweeper\minesweeper_controller.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\minesweeper\minesweeper_layout.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\minesweeper\minesweeper_model.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\minesweeper\minesweeper_view.hpp">
+    <ClInclude Include="src\view.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -59,32 +74,38 @@
     <ClCompile Include="src\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\sound.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\minesweeper\inputRecord.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\minesweeper</Filter>
     </ClCompile>
     <ClCompile Include="src\minesweeper\minesweeper_cell.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\minesweeper</Filter>
     </ClCompile>
     <ClCompile Include="src\minesweeper\minesweeper_controller.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\minesweeper</Filter>
     </ClCompile>
     <ClCompile Include="src\minesweeper\minesweeper_layout.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\minesweeper</Filter>
     </ClCompile>
     <ClCompile Include="src\minesweeper\minesweeper_model.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\minesweeper</Filter>
     </ClCompile>
     <ClCompile Include="src\minesweeper\minesweeper_view.cpp">
+      <Filter>Source Files\minesweeper</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sound.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="resources\font\comicsams-Regular.otf">
+      <Filter>Game Resource Files\font</Filter>
+    </None>
+    <None Include="resources\font\comicsams-Regular.woff2">
+      <Filter>Game Resource Files\font</Filter>
+    </None>
     <None Include="src\icon.ico">
       <Filter>Windows Resource Files</Filter>
     </None>
@@ -95,7 +116,106 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <Image Include="resources\bomb.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\confused.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\detonated.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\flag.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\font\comicsams.png">
+      <Filter>Game Resource Files\font</Filter>
+    </Image>
+    <Image Include="resources\happy.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\hidden.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\numbers\eight.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\five.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\four.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\one.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\seven.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\six.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\three.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\numbers\two.png">
+      <Filter>Game Resource Files\numbers</Filter>
+    </Image>
+    <Image Include="resources\revealed.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\sad.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\solved.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\ui\boardCover.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\easy.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\exit.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\expert.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\hidden.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\intermediate.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\pause.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\play.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\replay.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\revealed.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\settings.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\stop.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
+    <Image Include="resources\ui\undo.png">
+      <Filter>Game Resource Files\ui</Filter>
+    </Image>
     <Image Include="resources\wabbit_alpha.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\worried.png">
+      <Filter>Game Resource Files</Filter>
+    </Image>
+    <Image Include="resources\wrongflag.png">
       <Filter>Game Resource Files</Filter>
     </Image>
   </ItemGroup>

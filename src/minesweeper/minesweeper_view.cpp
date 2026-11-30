@@ -40,8 +40,6 @@ namespace Minesweeper {
 		stop = LoadTexture("resources/ui/stop.png");
 		leave = LoadTexture("resources/ui/exit.png");
 
-
-		font = LoadFont("resources/font/comicsams-Regular.otf");
 		font = LoadFontEx("resources/font/comicsams-Regular.otf", 48, NULL, 0);
 
 
@@ -488,7 +486,7 @@ namespace Minesweeper {
 		}
 
 		// Mouse
-		const Vector2 mousePos{ GetMouseX(), GetMouseY() };
+		const Vector2 mousePos{ static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
 
 		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
 			if (MinesweeperLayout::cellAt(mousePos) && model.State() == MinesweeperModel::GameState::Playing) {

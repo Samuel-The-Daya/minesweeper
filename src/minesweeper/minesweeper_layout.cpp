@@ -1,5 +1,7 @@
 #include "minesweeper_layout.hpp"
 #include "minesweeper_model.hpp"
+#include "raylib.h"
+#include <cmath>
 #include <cassert> // assert() in cellRect()
 
 namespace Minesweeper {
@@ -20,16 +22,16 @@ namespace Minesweeper {
 
     Rectangle MinesweeperLayout::smileRect()
     {
-        return Rectangle(Left + MinesweeperLayout::board().width + 200, Top, CellSize * 2, CellSize * 2);
+        return { Left + MinesweeperLayout::board().width + 200, Top, CellSize * 2, CellSize * 2 };
     }
 
     Rectangle MinesweeperLayout::pauseRect()
     {
-        return Rectangle(Left + MinesweeperLayout::board().width / 2 - (CellSize / 2), Top + MinesweeperLayout::board().height, CellSize, CellSize);
+        return { Left + MinesweeperLayout::board().width / 2 - (CellSize / 2), Top + MinesweeperLayout::board().height, CellSize, CellSize };
     }
 
     Rectangle MinesweeperLayout::undoRect() {
-        return Rectangle(Left + MinesweeperLayout::board().width / 2 - (CellSize / 2) + CellSize, Top + MinesweeperLayout::board().height, CellSize, CellSize);
+        return { Left + MinesweeperLayout::board().width / 2 - (CellSize / 2) + CellSize, Top + MinesweeperLayout::board().height, CellSize, CellSize };
     }
 
     bool MinesweeperLayout::onRect(Rectangle rect, Vector2 point)

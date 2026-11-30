@@ -327,13 +327,48 @@
     <ClCompile Include="src\sound.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="resources\font\comicsams-Regular.otf" />
+    <None Include="resources\font\comicsams-Regular.woff2" />
     <None Include="src\icon.ico" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="src\application.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="resources\bomb.png" />
+    <Image Include="resources\confused.png" />
+    <Image Include="resources\detonated.png" />
+    <Image Include="resources\flag.png" />
+    <Image Include="resources\font\comicsams.png" />
+    <Image Include="resources\happy.png" />
+    <Image Include="resources\hidden.png" />
+    <Image Include="resources\numbers\eight.png" />
+    <Image Include="resources\numbers\five.png" />
+    <Image Include="resources\numbers\four.png" />
+    <Image Include="resources\numbers\one.png" />
+    <Image Include="resources\numbers\seven.png" />
+    <Image Include="resources\numbers\six.png" />
+    <Image Include="resources\numbers\three.png" />
+    <Image Include="resources\numbers\two.png" />
+    <Image Include="resources\revealed.png" />
+    <Image Include="resources\sad.png" />
+    <Image Include="resources\solved.png" />
+    <Image Include="resources\ui\boardCover.png" />
+    <Image Include="resources\ui\easy.png" />
+    <Image Include="resources\ui\exit.png" />
+    <Image Include="resources\ui\expert.png" />
+    <Image Include="resources\ui\hidden.png" />
+    <Image Include="resources\ui\intermediate.png" />
+    <Image Include="resources\ui\pause.png" />
+    <Image Include="resources\ui\play.png" />
+    <Image Include="resources\ui\replay.png" />
+    <Image Include="resources\ui\revealed.png" />
+    <Image Include="resources\ui\settings.png" />
+    <Image Include="resources\ui\stop.png" />
+    <Image Include="resources\ui\undo.png" />
     <Image Include="resources\wabbit_alpha.png" />
+    <Image Include="resources\worried.png" />
+    <Image Include="resources\wrongflag.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="raylib.vcxproj">
