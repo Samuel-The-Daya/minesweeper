@@ -318,7 +318,7 @@ namespace Minesweeper {
 
 			replayTimer += GetFrameTime();
 
-			if (static_cast<int>(replayTimer) % 500 == 0) {
+			if (replayTimer >= 0.5f) {
 
 				switch (inputQueue[replayIndex].RecordedInput()) {
 				case InputRecord::InputType::FirstClick:
@@ -340,8 +340,9 @@ namespace Minesweeper {
 				}
 				else {
 					replaying = false;
-					replayTimer = 0;
 				}
+
+				replayTimer = 0;
 
 			}
 		}
