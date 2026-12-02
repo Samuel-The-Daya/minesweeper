@@ -13,7 +13,7 @@ void Manager::start() {
 	// Tell the window to use vsync and work on high DPI displays
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
-	SearchAndSetResourceDir("resources");
+	//SearchAndSetResourceDir("resources");
 
 	// Create the window and OpenGL context
 	InitWindow(Minesweeper::MinesweeperView::windowW(), Minesweeper::MinesweeperView::windowH(), "Samuel Daya's Super Cool Minesweeper App");

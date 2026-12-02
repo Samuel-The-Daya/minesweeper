@@ -9,38 +9,38 @@ namespace Minesweeper {
 
 	MinesweeperView::MinesweeperView() {
 
-		bomb = LoadTexture("resources/bomb.png");
-		hidden = LoadTexture("resources/hidden.png");
-		revealed = LoadTexture("resources/revealed.png");
-		detonated = LoadTexture("resources/detonated.png");
+		bomb = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/bomb.png");
+		hidden = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/hidden.png");
+		revealed = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/revealed.png");
+		detonated = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/detonated.png");
 
-		flag = LoadTexture("resources/flag.png");
-		wrongFlag = LoadTexture("resources/wrongflag.png");
-		confused = LoadTexture("resources/confused.png");
+		flag = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/flag.png");
+		wrongFlag = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/wrongflag.png");
+		confused = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/confused.png");
 
-		one = LoadTexture("resources/numbers/one.png");
-		two = LoadTexture("resources/numbers/two.png");
-		three = LoadTexture("resources/numbers/three.png");
-		four = LoadTexture("resources/numbers/four.png");
-		five = LoadTexture("resources/numbers/five.png");
-		six = LoadTexture("resources/numbers/six.png");
-		seven = LoadTexture("resources/numbers/seven.png");
-		eight = LoadTexture("resources/numbers/eight.png");
+		one = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/one.png");
+		two = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/two.png");
+		three = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/three.png");
+		four = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/four.png");
+		five = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/five.png");
+		six = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/six.png");
+		seven = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/seven.png");
+		eight = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/numbers/eight.png");
 
-		happy = LoadTexture("resources/happy.png");
-		solved = LoadTexture("resources/solved.png");
-		worried = LoadTexture("resources/worried.png");
-		sad = LoadTexture("resources/sad.png");
+		happy = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/happy.png");
+		solved = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/solved.png");
+		worried = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/worried.png");
+		sad = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/sad.png");
 
-		boardCover = LoadTexture("resources/ui/boardCover.png");
-		pause = LoadTexture("resources/ui/pause.png");
-		play = LoadTexture("resources/ui/play.png");
-		undo = LoadTexture("resources/ui/undo.png");
-		replay = LoadTexture("resources/ui/replay.png");
-		stop = LoadTexture("resources/ui/stop.png");
-		leave = LoadTexture("resources/ui/exit.png");
+		boardCover = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/boardCover.png");
+		pause = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/pause.png");
+		play = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/play.png");
+		undo = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/undo.png");
+		replay = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/replay.png");
+		stop = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/stop.png");
+		leave = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/ui/exit.png");
 
-		font = LoadFontEx("resources/font/comicsams-Regular.otf", 48, NULL, 0);
+		font = LoadFontEx("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/font/comicsams-Regular.otf", 48, NULL, 0);
 
 
 	}
