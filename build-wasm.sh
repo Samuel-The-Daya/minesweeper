@@ -10,7 +10,7 @@ cd C:/Users/jdaya/Documents/GitHub/minesweeper
 cd src
 
 # Build to Web Assembly
-em++ -o C:/Users/jdaya/Documents/GitHub/minesweeper/build/external/raylib-master/src/minshell.html \
+em++ -o C:/Users/jdaya/Documents/GitHub/minesweeper/out/index.html \
     main.cpp manager.cpp minesweeper/inputRecord.cpp minesweeper/minesweeper_cell.cpp minesweeper/minesweeper_controller.cpp minesweeper/minesweeper_layout.cpp minesweeper/minesweeper_model.cpp minesweeper/minesweeper_view.cpp -Os -Wall C:/Users/jdaya/Documents/GitHub/minesweeper/build/external/raylib-master/src/libraylib.a \
     -I. -I C:/Users/jdaya/Documents/GitHub/minesweeper/build/external/raylib-master/src \
     -L. -L C:/Users/jdaya/Documents/GitHub/minesweeper/src \
@@ -23,8 +23,5 @@ em++ -o C:/Users/jdaya/Documents/GitHub/minesweeper/build/external/raylib-master
     -s ASSERTIONS \
     -DPLATFORM_WEB
 
-# Get into /out
-cd C:/Users/jdaya/Documents/GitHub/minesweeper/build/external/raylib-master/src/
-
 # Run the game
-emrun minshell.html
+emrun C:/Users/jdaya/Documents/GitHub/minesweeper/out/index.html
