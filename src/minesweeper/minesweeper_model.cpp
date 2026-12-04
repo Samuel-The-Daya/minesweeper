@@ -164,7 +164,7 @@ namespace Minesweeper {
 
 	void MinesweeperModel::undo() {
 
-		if (inputQueue.size() == 0) {
+		if (inputQueue.size() <= 2) {
 			return;
 		}
 
