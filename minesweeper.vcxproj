@@ -304,6 +304,10 @@
     <ClInclude Include="src\controller.hpp" />
     <ClInclude Include="src\layout.hpp" />
     <ClInclude Include="src\manager.hpp" />
+    <ClInclude Include="src\menu\menu_controller.hpp" />
+    <ClInclude Include="src\menu\menu_layout.hpp" />
+    <ClInclude Include="src\menu\menu_model.hpp" />
+    <ClInclude Include="src\menu\menu_view.hpp" />
     <ClInclude Include="src\minesweeper\inputRecord.hpp" />
     <ClInclude Include="src\minesweeper\minesweeper_cell.hpp" />
     <ClInclude Include="src\minesweeper\minesweeper_controller.hpp" />
@@ -318,6 +322,10 @@
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\manager.cpp" />
+    <ClCompile Include="src\menu\menu_controller.cpp" />
+    <ClCompile Include="src\menu\menu_layout.cpp" />
+    <ClCompile Include="src\menu\menu_model.cpp" />
+    <ClCompile Include="src\menu\menu_view.cpp" />
     <ClCompile Include="src\minesweeper\inputRecord.cpp" />
     <ClCompile Include="src\minesweeper\minesweeper_cell.cpp" />
     <ClCompile Include="src\minesweeper\minesweeper_controller.cpp" />
