@@ -28,6 +28,12 @@
     <Filter Include="Windows Resource Files">
       <UniqueIdentifier>{6B659E97-575F-C7E9-40CC-5DFA2C652D56}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\menu">
+      <UniqueIdentifier>{f6963084-3f0f-49c3-9964-bca3a0ee9800}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\menu">
+      <UniqueIdentifier>{170a1278-3a82-4073-88f6-b1901b821283}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\controller.hpp">
@@ -70,16 +76,16 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\menu\menu_controller.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\menu</Filter>
     </ClInclude>
     <ClInclude Include="src\menu\menu_layout.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\menu</Filter>
     </ClInclude>
     <ClInclude Include="src\menu\menu_model.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\menu</Filter>
     </ClInclude>
     <ClInclude Include="src\menu\menu_view.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\menu</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -111,16 +117,16 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\menu\menu_controller.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\menu</Filter>
     </ClCompile>
     <ClCompile Include="src\menu\menu_layout.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\menu</Filter>
     </ClCompile>
     <ClCompile Include="src\menu\menu_model.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\menu</Filter>
     </ClCompile>
     <ClCompile Include="src\menu\menu_view.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\menu</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
