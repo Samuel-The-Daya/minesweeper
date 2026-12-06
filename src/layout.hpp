@@ -1,2 +1,3 @@
 #pragma once
-#include "minesweeper_layout.hpp"
+#include "minesweeper/minesweeper_layout.hpp"
+#include "menu/menu_layout.hpp"
