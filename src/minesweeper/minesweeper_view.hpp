@@ -1,11 +1,12 @@
 #pragma once
 #include "raylib.h"
 #include "minesweeper_model.hpp"
+#include "view.hpp"
 #include <cassert> // assert()
 
 namespace Minesweeper {
 
-    class MinesweeperView {
+    class MinesweeperView : public Base::View {
     private:
 
         Texture2D bomb;

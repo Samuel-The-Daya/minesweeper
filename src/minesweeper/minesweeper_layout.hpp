@@ -1,10 +1,11 @@
 #pragma once
 #include <optional>
 #include "raylib.h"
+#include "layout.hpp"
 
 namespace Minesweeper {
 
-	struct MinesweeperLayout {
+	struct MinesweeperLayout : public Base::Layout {
 
 		static constexpr float CellSize = 60.0f;
 		static constexpr float Left = 20.0f;

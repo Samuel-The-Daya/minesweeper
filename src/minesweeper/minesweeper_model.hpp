@@ -2,13 +2,14 @@
 
 #include <vector>
 #include "minesweeper_cell.hpp"
+#include "model.hpp"
 #include "inputRecord.hpp"
 #include <optional>
 
 
 namespace Minesweeper {
 
-	class MinesweeperModel {
+	class MinesweeperModel : public Base::Model {
 	public:
 
 		MinesweeperModel();

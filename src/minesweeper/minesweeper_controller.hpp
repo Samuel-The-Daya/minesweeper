@@ -1,9 +1,10 @@
 #pragma once
 #include "minesweeper_model.hpp"
+#include "controller.hpp"
 #include "raylib.h"
 
 namespace Minesweeper {
-	class MinesweeperController {
+	class MinesweeperController : public Base::Controller {
 	public:
 		void handleInput(MinesweeperModel& model);
 

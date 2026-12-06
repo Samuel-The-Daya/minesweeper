@@ -49,4 +49,13 @@ void Manager::update() {
 	}
 }
 
+void Manager::minesweeperUpdate()
+{
+	
+}
+
+void Manager::menuUpdate()
+{
+}
+
 
