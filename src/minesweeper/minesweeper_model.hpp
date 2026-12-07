@@ -9,7 +9,7 @@
 
 namespace Minesweeper {
 
-	class MinesweeperModel : public Base::Model {
+	class MinesweeperModel {
 	public:
 
 		MinesweeperModel();

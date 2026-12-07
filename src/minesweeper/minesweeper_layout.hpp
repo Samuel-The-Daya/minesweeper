@@ -5,7 +5,7 @@
 
 namespace Minesweeper {
 
-	struct MinesweeperLayout : public Base::Layout {
+	struct MinesweeperLayout {
 
 		static constexpr float CellSize = 60.0f;
 		static constexpr float Left = 20.0f;

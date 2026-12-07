@@ -4,6 +4,7 @@
 
 namespace Base {
 	class Controller {
-
+	public:
+		virtual ~Controller() = default;
 	};
 }

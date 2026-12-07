@@ -13,6 +13,6 @@ public:
 	void start();
 	static void update();
 
-	void minesweeperUpdate();
-	void menuUpdate();
+	static void minesweeperUpdate(Minesweeper::MinesweeperModel& model, Minesweeper::MinesweeperController& controller, Minesweeper::MinesweeperView& view);
+	static void menuUpdate(Menu::MenuModel& model, Menu::MenuController& controller, Menu::MenuView& view);
 };

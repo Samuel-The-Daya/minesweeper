@@ -4,7 +4,7 @@
 #include "raylib.h"
 
 namespace Minesweeper {
-	class MinesweeperController : public Base::Controller {
+	class MinesweeperController {
 	public:
 		void handleInput(MinesweeperModel& model);
 

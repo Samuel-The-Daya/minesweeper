@@ -28,34 +28,46 @@ void Manager::start() {
 }
 
 void Manager::update() {
-	Minesweeper::MinesweeperModel msModel;
-	Minesweeper::MinesweeperController msController;
 
-	// Open a scope !!! This controls the lifetime of the View!
+	Manager::AppState state{AppState::Minesweeper};
+
+	Minesweeper::MinesweeperModel msModel{};
+	Minesweeper::MinesweeperController msController{};
+	Minesweeper::MinesweeperView msView{};
+
+	Menu::MenuModel mModel{};
+	Menu::MenuController mController{};
+	Menu::MenuView mView{};
+
+	// game loop
+	while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
 	{
-		Minesweeper::MinesweeperView msView;
+		
 
-
-		// game loop
-		while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
-		{
-			msModel.incrementTime();
-			msController.handleInput(msModel);
-
-			BeginDrawing();
-			msView.draw(msModel);
-			EndDrawing();
+		BeginDrawing();
+		switch (state) {
+		case AppState::Menu:
+			Manager::menuUpdate(mModel, mController, mView);
+				break;
+		case AppState::Minesweeper:
+			Manager::minesweeperUpdate(msModel, msController, msView);
+			break;
 		}
+
+		EndDrawing();
 	}
 }
 
-void Manager::minesweeperUpdate()
+void Manager::minesweeperUpdate(Minesweeper::MinesweeperModel& model, Minesweeper::MinesweeperController& controller, Minesweeper::MinesweeperView& view)
 {
-	
+	model.incrementTime();
+	controller.handleInput(model);
+	view.draw(model);
 }
 
-void Manager::menuUpdate()
+void Manager::menuUpdate(Menu::MenuModel& model, Menu::MenuController& controller, Menu::MenuView& view)
 {
+
 }
 
 

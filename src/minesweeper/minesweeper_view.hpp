@@ -6,7 +6,7 @@
 
 namespace Minesweeper {
 
-    class MinesweeperView : public Base::View {
+    class MinesweeperView {
     private:
 
         Texture2D bomb;
