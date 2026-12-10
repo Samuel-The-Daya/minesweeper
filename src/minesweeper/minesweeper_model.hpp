@@ -31,6 +31,8 @@ namespace Minesweeper {
 		enum class GameState { Playing, Paused, Solved, Lost, Replaying };
 		enum class GameDifficulty { Beginner, Intermediate, Expert, Samuel};
 
+		void setDifficulty(GameDifficulty difficulty);
+
 		void setupBoard();
 
 		void pause();

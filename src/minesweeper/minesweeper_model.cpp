@@ -213,7 +213,7 @@ namespace Minesweeper {
 	}
 
 	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
-		return { GameDifficulty::Beginner };
+		return MinesweeperModel::GameDifficulty::Beginner;
 	}
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
@@ -468,6 +468,10 @@ namespace Minesweeper {
 		if (cellAt(index + lineMax + 1) && index % lineMax < lineMax - 1) {
 			reveal(index + lineMax + 1, lineMax);
 		}
+	}
+
+	void MinesweeperModel::setDifficulty(GameDifficulty difficulty) {
+		reset();
 	}
 
 	void MinesweeperModel::setupBoard() {

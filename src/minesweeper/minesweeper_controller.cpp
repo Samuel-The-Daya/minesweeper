@@ -18,6 +18,21 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		return;
 	}
 
+	if (IsKeyDown(KEY_ONE)) {
+		model.setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Beginner);
+		return;
+	}
+
+	if (IsKeyDown(KEY_TWO)) {
+		model.setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Intermediate);
+		return;
+	}
+
+	if (IsKeyDown(KEY_THREE)) {
+		model.setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Expert);
+		return;
+	}
+
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 		if (MinesweeperLayout::onRect(MinesweeperLayout::smileRect(), mousePos)) {
 			model.reset();
