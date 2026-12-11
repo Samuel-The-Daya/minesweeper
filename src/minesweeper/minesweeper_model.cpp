@@ -7,6 +7,7 @@
 
 namespace Minesweeper {
 
+	// Constructor
 	MinesweeperModel::MinesweeperModel()
 	{
 		setupBoard();
@@ -24,6 +25,7 @@ namespace Minesweeper {
 			return 2;
 		}
 	}
+
 	int MinesweeperModel::collumns() {
 		switch (Difficulty()) {
 		case GameDifficulty::Beginner:
@@ -36,6 +38,7 @@ namespace Minesweeper {
 			return 2;
 		}
 	}
+
 	int MinesweeperModel::mineCount() {
 		switch (Difficulty()) {
 		case GameDifficulty::Beginner:
@@ -49,6 +52,7 @@ namespace Minesweeper {
 		}
 	}
 
+	
 	void MinesweeperModel::setDifficulty(GameDifficulty difficulty) {
 		MinesweeperModel::difficulty = difficulty;
 		reset();
@@ -56,6 +60,36 @@ namespace Minesweeper {
 
 	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
 		return difficulty;
+	}
+
+	MinesweeperModel::GameState MinesweeperModel::State() const {
+
+		// Based on what's happening, game switches states
+
+		//Prioritize replaying because during replay game could be losing or winning
+		if (replaying) {
+			return MinesweeperModel::GameState::Replaying;
+		}
+
+		if (lost) {
+			return MinesweeperModel::GameState::Lost;
+		}
+
+		if (isBoardRevealed()) {
+			return MinesweeperModel::GameState::Solved;
+		}
+
+		if (paused) {
+			return MinesweeperModel::GameState::Paused;
+		}
+
+		// If nothing special is happening the game is just playing
+		return MinesweeperModel::GameState::Playing;
+	}
+
+	int MinesweeperModel::BoardSize()
+	{
+		return rows() * collumns();
 	}
 
 	int MinesweeperModel::leftClicks() const {
@@ -79,9 +113,12 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::firstClick(int index, int lineMax) {
-
+		
+		// Clears the vector for a clean setup
 		possibleMineLocations.clear();
 
+		// For every index that is not or neighbours with the first click location
+		// Gets added to the possible mine locations
 		for (auto i = 0; i < BoardSize(); i++) {
 
 			if (i == index - 1 && index % lineMax > 0) {
@@ -124,6 +161,9 @@ namespace Minesweeper {
 
 		}
 
+		// For the amount of the mine count
+		// Grabs a random index and turns that cell to a mine
+		// Then erases that index from the possible mine location vector
 		for (auto i = 0; i < mineCount(); i++) {
 
 			if (possibleMineLocations.size() <= 0) {
@@ -133,8 +173,8 @@ namespace Minesweeper {
 			int bombIndex;
 
 			bombIndex = GetRandomValue(0, possibleMineLocations.size() - 1);
-			
-			
+
+
 			board[possibleMineLocations[bombIndex]].setBomb();
 			initializeNeighbours(possibleMineLocations[bombIndex], MinesweeperLayout::referenceLineMax);
 
@@ -144,46 +184,123 @@ namespace Minesweeper {
 
 	}
 
-	int MinesweeperModel::BoardSize()
-	{
-		return rows() * collumns();
+	void MinesweeperModel::incrementTime() {
+
+		// If the player has made an input, then the game starts ticking the timer
+		if (State() == MinesweeperModel::GameState::Playing && leftClicks() > 0) {
+			timer += GetFrameTime();
+		}
+
+		// The replay tick
+		if (State() == MinesweeperModel::GameState::Replaying) {
+
+			replayTimer += GetFrameTime();
+
+			// If the replay tick hits the threshold,
+			if (replayTimer >= 0.5f) {
+
+				// Checks the recorded input at the replay index and chooses the type of function to run based on that recorded input
+				switch (inputQueue[replayIndex].RecordedInput()) {
+				case InputRecord::InputType::FirstClick:
+					firstClick(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					break;
+				case InputRecord::InputType::Reveal:
+					reveal(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					break;
+				case InputRecord::InputType::Flag:
+					flag(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value());
+					break;
+				case InputRecord::InputType::Chord:
+					chord(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					break;
+				}
+
+				// Then if the replay index is not at the max, increment the index
+				// if it is the max, replaying is over
+				if (replayIndex < inputQueue.size() - 1) {
+					replayIndex++;
+				}
+				else {
+					replaying = false;
+				}
+
+				replayTimer = 0;
+
+			}
+		}
+
 	}
+
+	int MinesweeperModel::GetGameTime() const {
+
+		return timer;
+	}
+
+	void MinesweeperModel::setupBoard() {
+
+		// Set the randomness seed the game's seed
+		SetRandomSeed(seed);
+
+		// Then creates an empty board
+		for (auto i = 0; i < BoardSize(); i++) {
+
+			board.push_back(MinesweeperCell{});
+		}
+
+	}
+
 
 	void MinesweeperModel::reset() {
 
+		// Empties the vector
 		board.clear();
 
+		// Resets values
 		lost = false;
 		paused = false;
 
 		replaying = false;
 		replayTimer = 0;
+
+		// Empties the recorded inputs
 		inputQueue.clear();
 
-
+		// Reset click counters
 		leftClickAmount = 0;
 		rightClickAmount = 0;
 
 		timer = 0;
 
+		// Grabs another random seed
 		seed = GetRandomValue(0, 314159);
 
+		// Sets up the board
 		setupBoard();
+	}
+
+	void MinesweeperModel::pause() {
+
+		paused = !paused;
 	}
 
 	void MinesweeperModel::undo() {
 
+		// Only allowed to undo back down to the first click and not further
 		if (inputQueue.size() <= 2) {
 			return;
 		}
 
+		// Removes the latest input from the input queue
 		inputQueue.erase(inputQueue.end() - 1);
 		
+		// Resets the lost boolean
 		lost = false;
 		
+		// Clear and make a new empty board
 		board.clear();
 		setupBoard();
 
+		// Quickly iterate through the entire queue and replays the game
 		for (auto i = 0; i < inputQueue.size(); i++) {
 
 			switch (inputQueue[i].RecordedInput()) {
@@ -205,6 +322,8 @@ namespace Minesweeper {
 
 	void MinesweeperModel::replay() {
 
+		// Sets the game up to replay
+
 		lost = false;
 		replayIndex = 0;
 
@@ -215,151 +334,9 @@ namespace Minesweeper {
 
 	}
 
-	void MinesweeperModel::addInputToQueue(InputRecord input) {
-	
-		inputQueue.push_back(input);
-
-	}
-
-	MinesweeperModel::GameState MinesweeperModel::State() const {
-
-		if (replaying) {
-			return MinesweeperModel::GameState::Replaying;
-		}
-
-		if (lost) {
-			return MinesweeperModel::GameState::Lost;
-		}
-
-		if (isBoardRevealed()) {
-			return MinesweeperModel::GameState::Solved;
-		}
-
-		if (paused) {
-			return MinesweeperModel::GameState::Paused;
-		}
-
-		return MinesweeperModel::GameState::Playing;
-	}
-
-	std::optional<MinesweeperCell> MinesweeperModel::cellAt(int index) const {
-
-		if (isIndexValid(index)) {
-			return board[index];
-		}
-
-		return std::nullopt;
-	}
-
-	void MinesweeperModel::reveal(int index, int lineMax) {
-
-
-		if (!cellAt(index)) {
-			return;
-		}
-		
-
-		if (cellAt(index).value().State() == MinesweeperCell::CellState::Flagged) {
-			return;
-		}
-
-		switch (cellAt(index).value().Type()) {
-		case MinesweeperCell::Cell::Hidden:
-			board[index].reveal();
-			break;
-		case MinesweeperCell::Cell::Bomb:
-			lost = true;
-			board[index].detonate();
-			return;
-		case MinesweeperCell::Cell::Revealed:
-			return;
-		}
-
-		if (cellAt(index).value().NearbyMineCount() == 0) {
-			cascade(index, lineMax);
-		}
-
-		if (isBoardRevealed()) {
-			flagAllMines();
-		}
-
-	}
-
-	void MinesweeperModel::flag(int index){
-
-		if (!cellAt(index)) {
-			return;
-		}
-
-		if (!isCellRevealed(index)) {
-			board[index].toggleState();
-		}
-
-	}
-
-	int MinesweeperModel::cellsFlagged() const {
-		int flaggedCounter{};
-		for (auto i = 0; i < BoardSize(); i++) {
-			
-			if (!cellAt(i)) {
-				continue;
-			}
-
-			if (cellAt(i).value().State() == MinesweeperCell::CellState::Flagged) {
-				flaggedCounter++;
-			}
-		}
-
-		return flaggedCounter;
-	}
-
-	void MinesweeperModel::incrementTime() {
-		
-		if (State() == MinesweeperModel::GameState::Playing && leftClicks() > 0) {
-			timer += GetFrameTime();
-		}
-
-		if (State() == MinesweeperModel::GameState::Replaying) {
-
-			replayTimer += GetFrameTime();
-
-			if (replayTimer >= 0.5f) {
-
-				switch (inputQueue[replayIndex].RecordedInput()) {
-				case InputRecord::InputType::FirstClick:
-					firstClick(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
-					break;
-				case InputRecord::InputType::Reveal:
-					reveal(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
-					break;
-				case InputRecord::InputType::Flag:
-					flag(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value());
-					break;
-				case InputRecord::InputType::Chord:
-					chord(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
-					break;
-				}
-
-				if (replayIndex < inputQueue.size() - 1) {
-					replayIndex++;
-				}
-				else {
-					replaying = false;
-				}
-
-				replayTimer = 0;
-
-			}
-		}
-
-	}
-
-	int MinesweeperModel::GetGameTime() const {
-
-		return timer;
-	}
-
 	void MinesweeperModel::endReplay() {
+
+		// Resets the game and quickly replays the entire game over to the final state
 
 		lost = false;
 		replaying = false;
@@ -388,14 +365,75 @@ namespace Minesweeper {
 
 	}
 
-	void MinesweeperModel::chord(int index, int lineMax) {
+	void MinesweeperModel::addInputToQueue(InputRecord input) {
+	
+		inputQueue.push_back(input);
 
+	}
+
+	void MinesweeperModel::reveal(int index, int lineMax) {
+
+		// Only allowed to reveal if there is a cell at the index
+		if (!cellAt(index)) {
+			return;
+		}
+		
+		// Only allowed to reveal if the cell is not flagged
+		if (cellAt(index).value().State() == MinesweeperCell::CellState::Flagged) {
+			return;
+		}
+
+		// Depending on the cell type,
+		// Hidden: reveals it
+		// Bomb: lose the game and explode the cell
+		// Revealed: nothing 
+		switch (cellAt(index).value().Type()) {
+		case MinesweeperCell::Cell::Hidden:
+			board[index].reveal();
+			break;
+		case MinesweeperCell::Cell::Bomb:
+			lost = true;
+			board[index].detonate();
+			return;
+		case MinesweeperCell::Cell::Revealed:
+			return;
+		}
+
+		// if the cell does not have any mines nearby then cascade
+		if (cellAt(index).value().NearbyMineCount() == 0) {
+			cascade(index, lineMax);
+		}
+
+		// Check the board if it is revealed then flag all the mines
+		if (isBoardRevealed()) {
+			flagAllMines();
+		}
+
+	}
+
+	void MinesweeperModel::flag(int index){
+	
+		// Only allowed to reveal if there is a cell at the index
 		if (!cellAt(index)) {
 			return;
 		}
 
+		// If the cell is not reveal go through its states
+		if (!isCellRevealed(index)) {
+			board[index].toggleState();
+		}
+
+	}
+
+	void MinesweeperModel::chord(int index, int lineMax) {
+
+		// Only allowed to reveal if there is a cell at the index
+		if (!cellAt(index)) {
+			return;
+		}
+
+		// If cell is revealed and a has flags nearby that equals to the number of mines nearby, then cascade avoiding the flagged cells(which is chording)
 		if (isCellRevealed(index) &&
-			cellAt(index).value().State() != MinesweeperCell::CellState::Flagged &&
 			numberOfFlagNeighbours(index, lineMax) == cellAt(index).value().NearbyMineCount()) {
 
 			cascade(index, lineMax);
@@ -405,6 +443,8 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::initializeNeighbours(int index, int lineMax) {
+
+		// Increment each of the cell's neighbours of their mine counters
 
 		if (cellAt(index - 1) && index % lineMax > 0) {
 			board[index - 1].increaseCount();
@@ -442,6 +482,8 @@ namespace Minesweeper {
 
 	void MinesweeperModel::cascade(int index, int lineMax) {
 
+		// Reveals all of the neighbours around the cell
+
 		if (cellAt(index - 1) && index % lineMax > 0) {
 			reveal(index - 1, lineMax);
 		}
@@ -475,33 +517,29 @@ namespace Minesweeper {
 		}
 	}
 
-	void MinesweeperModel::setupBoard() {
+	int MinesweeperModel::cellsFlagged() const {
 
-		SetRandomSeed(seed);
+		// Counts how many cells are flagged by iterating through the board
 
-		int minePlaced{ 0 };
-
+		int flaggedCounter{};
 		for (auto i = 0; i < BoardSize(); i++) {
 
-			board.push_back(MinesweeperCell{});
+			if (!cellAt(i)) {
+				continue;
+			}
+
+			if (cellAt(i).value().State() == MinesweeperCell::CellState::Flagged) {
+				flaggedCounter++;
+			}
 		}
 
-	}
-
-	void MinesweeperModel::pause() {
-
-		switch (paused) {
-		case true:
-			paused = false;
-			return;
-		case false:
-			paused = true;
-			return;
-		}
+		return flaggedCounter;
 	}
 
 	int MinesweeperModel::numberOfFlagNeighbours(int index, int lineMax) const
 	{
+		// Checks each of the cell's neighbours and returns the amount of flagged nearby
+
 		int flagCounter{ 0 };
 
 		if (!cellAt(index)) {
@@ -560,6 +598,9 @@ namespace Minesweeper {
 	}
 
 	void MinesweeperModel::flagAllMines() {
+
+		// Flag all mines
+
 		for (auto i = 0; i < board.size(); i++) {
 
 			if (!cellAt(i))
@@ -569,6 +610,15 @@ namespace Minesweeper {
 				board[i].flag();
 			}
 		}
+	}
+
+	std::optional<MinesweeperCell> MinesweeperModel::cellAt(int index) const {
+
+		if (isIndexValid(index)) {
+			return board[index];
+		}
+
+		return std::nullopt;
 	}
 
 	constexpr bool MinesweeperModel::isIndexValid(int index) {
@@ -585,6 +635,10 @@ namespace Minesweeper {
 	}
 
 	bool MinesweeperModel::isBoardRevealed() const {
+
+		// Cell counter only iterates if the for loop iterates through an unrevealed normal cell
+		// If the cell counter is zero it means, every unrevealed cell is a bomb
+
 		int cellCounter{ 0 };
 
 		for (auto i = 0; i < board.size(); i++) {
