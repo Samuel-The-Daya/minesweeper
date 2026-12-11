@@ -80,6 +80,8 @@ namespace Minesweeper {
 		int replayIndex{ 0 };
 		float replayTimer{ 0 };
 
+		inline static GameDifficulty difficulty{GameDifficulty::Beginner};
+
 		std::vector<MinesweeperCell> board;
 
 		std::vector<int> possibleMineLocations;

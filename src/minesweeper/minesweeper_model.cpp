@@ -49,6 +49,15 @@ namespace Minesweeper {
 		}
 	}
 
+	void MinesweeperModel::setDifficulty(GameDifficulty difficulty) {
+		MinesweeperModel::difficulty = difficulty;
+		reset();
+	}
+
+	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
+		return difficulty;
+	}
+
 	int MinesweeperModel::leftClicks() const {
 		return leftClickAmount;
 	}
@@ -210,10 +219,6 @@ namespace Minesweeper {
 	
 		inputQueue.push_back(input);
 
-	}
-
-	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
-		return MinesweeperModel::GameDifficulty::Beginner;
 	}
 
 	MinesweeperModel::GameState MinesweeperModel::State() const {
@@ -468,10 +473,6 @@ namespace Minesweeper {
 		if (cellAt(index + lineMax + 1) && index % lineMax < lineMax - 1) {
 			reveal(index + lineMax + 1, lineMax);
 		}
-	}
-
-	void MinesweeperModel::setDifficulty(GameDifficulty difficulty) {
-		reset();
 	}
 
 	void MinesweeperModel::setupBoard() {
