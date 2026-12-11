@@ -523,11 +523,11 @@ namespace Minesweeper {
 
 
 	int MinesweeperView::windowW() {
-		return 1400;
+		return 2500;
 	}
 
 	int MinesweeperView::windowH() {
-		return 900;
+		return 1200;
 	}
 
 

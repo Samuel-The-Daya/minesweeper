@@ -11,7 +11,7 @@ namespace Minesweeper {
 		static constexpr float Left = 20.0f;
 		static constexpr float Top = 80.0f;
 
-		static int referenceLineMax;
+		static int referenceLineMax();
 
         static Rectangle board();
 

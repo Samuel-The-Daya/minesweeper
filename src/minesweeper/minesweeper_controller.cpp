@@ -19,17 +19,20 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 	}
 
 	if (IsKeyDown(KEY_ONE)) {
-		model.setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Beginner);
+		MinesweeperModel::setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Beginner);
+		model.reset();
 		return;
 	}
 
 	if (IsKeyDown(KEY_TWO)) {
-		model.setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Intermediate);
+		MinesweeperModel::setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Intermediate);
+		model.reset();
 		return;
 	}
 
 	if (IsKeyDown(KEY_THREE)) {
-		model.setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Expert);
+		MinesweeperModel::setDifficulty(Minesweeper::MinesweeperModel::GameDifficulty::Expert);
+		model.reset();
 		return;
 	}
 
@@ -89,7 +92,7 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 
 		model.addInputToQueue(InputRecord{ InputRecord::InputType::Chord, mousePos });
 
-		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
+		model.chord(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax());
 
 		// Left Click
 	}
@@ -106,14 +109,14 @@ void Minesweeper::MinesweeperController::handleInput(MinesweeperModel& model) {
 		if (model.leftClicks() == 0) {
 
 			model.addInputToQueue(InputRecord{ InputRecord::InputType::FirstClick, mousePos });
-			model.firstClick(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
+			model.firstClick(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax());
 		}
 
 		model.addLeftClick();
 
 		model.addInputToQueue(InputRecord{ InputRecord::InputType::Reveal, mousePos });
 
-		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax);
+		model.reveal(MinesweeperLayout::cellAt(mousePos).value(), MinesweeperLayout::referenceLineMax());
 
 		// Right Click
 	}

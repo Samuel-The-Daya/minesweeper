@@ -6,7 +6,11 @@
 
 namespace Minesweeper {
 
-    int MinesweeperLayout::referenceLineMax{ MinesweeperModel::rows()};
+    int MinesweeperLayout::referenceLineMax() {
+
+        return MinesweeperModel::rows();
+
+    }
 
     Rectangle MinesweeperLayout::board() {
         return { Left, Top, MinesweeperModel::rows() * CellSize, MinesweeperModel::collumns() * CellSize };
@@ -17,7 +21,7 @@ namespace Minesweeper {
         assert(index >= 0 && index < MinesweeperModel::BoardSize());
 
         // Make this once display has been made lol
-        return { Left + (CellSize * (index % MinesweeperLayout::referenceLineMax)), Top + static_cast<int>(CellSize * floor(index / MinesweeperLayout::referenceLineMax)), CellSize, CellSize};
+        return { Left + (CellSize * (index % MinesweeperLayout::referenceLineMax())), Top + static_cast<int>(CellSize * floor(index / MinesweeperLayout::referenceLineMax())), CellSize, CellSize};
     }
 
     Rectangle MinesweeperLayout::smileRect()
