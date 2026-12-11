@@ -20,7 +20,8 @@ namespace Minesweeper {
         // Assert that the index is valid:
         assert(index >= 0 && index < MinesweeperModel::BoardSize());
 
-        // Make this once display has been made lol
+        // You know I will be honest I got no clue what I typed in here in the past. It works, and apparently the past Samuel knows this better than present Samuel
+        // My current assumption is that the cell is given the index and with some math, places it in the actual location of the array if it was a 2D array instead of 1D
         return { Left + (CellSize * (index % MinesweeperLayout::referenceLineMax())), Top + static_cast<int>(CellSize * floor(index / MinesweeperLayout::referenceLineMax())), CellSize, CellSize};
     }
 
