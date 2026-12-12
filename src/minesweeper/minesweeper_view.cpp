@@ -9,6 +9,9 @@ namespace Minesweeper {
 
 	MinesweeperView::MinesweeperView() {
 
+		// Load every texture on construct
+		// Must include full file path name for the sake of wasm
+
 		bomb = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/bomb.png");
 		hidden = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/hidden.png");
 		revealed = LoadTexture("C:/Users/jdaya/Documents/GitHub/minesweeper/resources/revealed.png");
@@ -46,6 +49,9 @@ namespace Minesweeper {
 	}
 
 	MinesweeperView::~MinesweeperView() {
+
+		// Unloads all textures on deconstruct
+		// Has valid gates to unload an unexisting texture
 
 		if (IsTextureValid(bomb)) {
 			UnloadTexture(bomb);
@@ -159,6 +165,7 @@ namespace Minesweeper {
 
 	void MinesweeperView::draw(const MinesweeperModel& model) {
 
+		// Background Drawing based on state
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Lost:
 			ClearBackground(DARKGRAY);
@@ -177,14 +184,15 @@ namespace Minesweeper {
 			break;
 		}
 
-		// Board
+		// Board Drawing
 		for (auto i = 0; i < MinesweeperModel::BoardSize(); i++) {
 
+			// Prevent drawing cells that don't exist
 			if (!model.cellAt(i)) {
 				continue;
 			}
 
-			// Cell
+			// Cell drawing based on it's type
 			switch (model.cellAt(i).value().Type()) {
 			case MinesweeperCell::Cell::Hidden:
 				DrawTexturePro(hidden,
@@ -247,6 +255,7 @@ namespace Minesweeper {
 					0,
 					WHITE);
 
+				// Draws a number based on it's nearby mine count
 				switch (model.cellAt(i).value().NearbyMineCount()) {
 				case 1:
 					DrawTexturePro(one,
@@ -325,7 +334,7 @@ namespace Minesweeper {
 				break;
 			}
 
-			// Flag State
+			// Flag state drawing
 			switch (model.cellAt(i).value().State()) {
 			case MinesweeperCell::CellState::Flagged:
 				if (model.State() == MinesweeperModel::GameState::Lost && model.cellAt(i).value().Type() != MinesweeperCell::Cell::Bomb) {
@@ -360,7 +369,7 @@ namespace Minesweeper {
 
 		}
 
-		// Pause
+		// Pause button drawing
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Playing:
 			DrawTexturePro(pause,
@@ -413,7 +422,7 @@ namespace Minesweeper {
 			break;
 		}
 
-		// Undo
+		// Undo button drawing
 		if (model.State() != MinesweeperModel::GameState::Paused && model.State() != MinesweeperModel::GameState::Replaying) {
 			DrawTexturePro(undo,
 				Rectangle{ 0, 0, static_cast<float>(undo.width), static_cast<float>(undo.height) },
@@ -423,12 +432,13 @@ namespace Minesweeper {
 				WHITE);
 		}
 
-		// Text
+		// Text display values
 		Vector2 textPos{ MinesweeperLayout::board().width + 200, MinesweeperLayout::board().height / 2 };
 		float fontSize{ 48 };
 		float spacing{ 1 };
 		std::string textDisplay{};
 
+		// Text display based on state
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Playing:
 			textDisplay = "Mines: " + std::to_string(model.mineCount() - model.cellsFlagged()) + "\nTimer: " + std::to_string(model.GetGameTime());
@@ -447,9 +457,10 @@ namespace Minesweeper {
 			break;
 		}
 
+		// Draws text display
 		DrawTextEx(font, textDisplay.c_str(), textPos, fontSize, spacing, WHITE);
 
-		// Smiley
+		// Smiley face drawing based on state
 		switch (model.State()) {
 		case MinesweeperModel::GameState::Playing:
 			DrawTexturePro(happy,
@@ -485,7 +496,7 @@ namespace Minesweeper {
 			break;
 		}
 
-		// Mouse
+		// Smiley face drawing based on mouse input
 		const Vector2 mousePos{ static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()) };
 
 		if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
@@ -504,7 +515,7 @@ namespace Minesweeper {
 			}
 
 
-
+			// Click feedback highlight drawing
 			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && MinesweeperLayout::onRect(MinesweeperLayout::smileRect(), mousePos)) {
 				DrawRectangleRec(MinesweeperLayout::smileRect(), Color{ 255, 255, 255, 128 });
 			}
