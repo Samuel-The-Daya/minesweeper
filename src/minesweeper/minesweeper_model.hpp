@@ -56,7 +56,7 @@ namespace Minesweeper {
 		/// Set the difficulty of the minesweeper game and resets the whole game
 		/// </summary>
 		/// <param name="difficulty"></param>
-		void setDifficulty(GameDifficulty difficulty);
+		static void setDifficulty(GameDifficulty difficulty);
 
 		/// <summary>
 		/// The difficulty of the game

@@ -5,6 +5,7 @@
 #include "controller.hpp"
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
 
+// Gates for web build to include the emsdk
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
 #endif
@@ -18,6 +19,7 @@ void Manager::start() {
 	// Create the window and OpenGL context
 	InitWindow(Minesweeper::MinesweeperView::windowW(), Minesweeper::MinesweeperView::windowH(), "Samuel Daya's Super Cool Minesweeper App");
 
+	// Switches style of loops depending for debugging or web build
 #if defined(PLATFORM_WEB)
 	emscripten_set_main_loop(update, 0, 1);
 #else
@@ -31,10 +33,12 @@ void Manager::update() {
 
 	Manager::AppState state{AppState::Minesweeper};
 
+	// Minesweeper MVC
 	Minesweeper::MinesweeperModel msModel{};
 	Minesweeper::MinesweeperController msController{};
 	Minesweeper::MinesweeperView msView{};
 
+	// Menu MVC
 	Menu::MenuModel mModel{};
 	Menu::MenuController mController{};
 	Menu::MenuView mView{};
@@ -67,7 +71,7 @@ void Manager::minesweeperUpdate(Minesweeper::MinesweeperModel& model, Minesweepe
 
 void Manager::menuUpdate(Menu::MenuModel& model, Menu::MenuController& controller, Menu::MenuView& view)
 {
-
+	// Nothing :( Didn't have enough time to exist before submissions
 }
 
 

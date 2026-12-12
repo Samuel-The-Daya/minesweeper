@@ -5,6 +5,8 @@
 #include "raylib.h"
 #include "inputRecord.hpp"
 
+#include <iostream>
+
 namespace Minesweeper {
 
 	// Constructor
@@ -55,7 +57,6 @@ namespace Minesweeper {
 	
 	void MinesweeperModel::setDifficulty(GameDifficulty difficulty) {
 		MinesweeperModel::difficulty = difficulty;
-		reset();
 	}
 
 	MinesweeperModel::GameDifficulty MinesweeperModel::Difficulty() {
@@ -176,7 +177,7 @@ namespace Minesweeper {
 
 
 			board[possibleMineLocations[bombIndex]].setBomb();
-			initializeNeighbours(possibleMineLocations[bombIndex], MinesweeperLayout::referenceLineMax);
+			initializeNeighbours(possibleMineLocations[bombIndex], MinesweeperLayout::referenceLineMax());
 
 			possibleMineLocations.erase(possibleMineLocations.begin() + bombIndex);
 
@@ -202,16 +203,16 @@ namespace Minesweeper {
 				// Checks the recorded input at the replay index and chooses the type of function to run based on that recorded input
 				switch (inputQueue[replayIndex].RecordedInput()) {
 				case InputRecord::InputType::FirstClick:
-					firstClick(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					firstClick(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 					break;
 				case InputRecord::InputType::Reveal:
-					reveal(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					reveal(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 					break;
 				case InputRecord::InputType::Flag:
 					flag(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value());
 					break;
 				case InputRecord::InputType::Chord:
-					chord(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+					chord(MinesweeperLayout::cellAt(inputQueue[replayIndex].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 					break;
 				}
 
@@ -305,16 +306,16 @@ namespace Minesweeper {
 
 			switch (inputQueue[i].RecordedInput()) {
 			case InputRecord::InputType::FirstClick:
-				firstClick(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				firstClick(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 				break;
 			case InputRecord::InputType::Reveal:
-				reveal(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				reveal(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 				break;
 			case InputRecord::InputType::Flag:
 				flag(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value());
 				break;
 			case InputRecord::InputType::Chord:
-				chord(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				chord(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 				break;
 			}
 		}
@@ -349,16 +350,16 @@ namespace Minesweeper {
 
 			switch (inputQueue[i].RecordedInput()) {
 			case InputRecord::InputType::FirstClick:
-				firstClick(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				firstClick(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 				break;
 			case InputRecord::InputType::Reveal:
-				reveal(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				reveal(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 				break;
 			case InputRecord::InputType::Flag:
 				flag(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value());
 				break;
 			case InputRecord::InputType::Chord:
-				chord(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax);
+				chord(MinesweeperLayout::cellAt(inputQueue[i].RecordedMousePos()).value(), MinesweeperLayout::referenceLineMax());
 				break;
 			}
 		}
